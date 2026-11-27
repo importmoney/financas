@@ -510,7 +510,6 @@ a.btn-app{text-decoration:none}
 @media(max-width:420px){.d50-fatos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.d50-fatos li:first-child{grid-column:1 / -1}}
 /* meu objetivo (vendas/aplicar-objetivo.mjs) */
 .objv{background:var(--bg2)}
-.objv+.d50{background:radial-gradient(ellipse 70% 60% at 78% 40%,var(--green-dim),rgba(0,0,0,0) 70%),var(--bg)}
 .objv-topo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:52px;align-items:center}
 .objv-topo .objv-visual{order:-1}
 .objv h2{font-size:clamp(26px,3.4vw,38px)}
@@ -523,32 +522,31 @@ a.btn-app{text-decoration:none}
 .objv-fatos b{display:block;margin-top:3px;font-size:19px;line-height:1.2;letter-spacing:-.01em;color:var(--text)}
 .objv-fatos li+li b{color:var(--green-ink)}
 .objv-topo .cta-row{margin-top:24px}
-.objv-visual .browser img,.objv-visual .phone img,.objv-passo .f img{display:block;width:100%;height:auto}
-.objv-sub{margin:64px 0 24px;text-align:center;font-size:clamp(22px,2.6vw,28px)}
-.objv-passos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border-radius:22px}
-.objv-passo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:center;border:1px solid var(--border);border-radius:22px;padding:24px;background:var(--surface,#fff);box-shadow:var(--shadow-sm)}
-.objv-passo .n{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--green-dim);color:var(--green-ink);font-weight:800;font-size:17px;margin-bottom:12px}
-.objv-passo h4{margin:0;font-size:20px;line-height:1.2;letter-spacing:-.01em;font-weight:800;text-wrap:balance}
-.objv-passo p{margin-top:10px;font-size:16px;color:var(--text2);text-wrap:pretty}
-.objv-passo .f{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#fff}
-.objv-arraste{display:none}
-.objv-tudo{margin-top:28px;border:1px solid var(--border);border-radius:22px;padding:30px;background:var(--surface,#fff);box-shadow:var(--shadow-sm)}
-.objv-tudo h3{font-size:21px;margin-bottom:18px}
-.objv-tudo ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 36px}
-.objv-tudo li{display:flex;gap:11px;align-items:flex-start}
-.objv-tudo svg.i{color:var(--green);margin-top:3px}
+.objv-visual .browser img,.objv-visual .phone img{display:block;width:100%;height:auto}
 .objv-nota{margin-top:18px;text-align:center;font-size:14px;color:var(--text3)}
-@media(max-width:900px){.objv-passo{grid-template-columns:minmax(0,1fr);align-content:start;align-items:start}.objv-passo .f{max-width:330px;width:100%;margin:0 auto}}
 @media(max-width:900px){.objv-topo{grid-template-columns:minmax(0,1fr);gap:34px}.objv-topo .objv-visual{order:0}}
-@media(max-width:700px){
-.objv-sub{margin:48px 0 18px}
-.objv-passos{display:flex;gap:14px;margin:0 -20px;padding:4px 20px 14px;border-radius:0;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;scroll-snap-type:x proximity;scroll-padding:0 20px;scrollbar-width:thin;scrollbar-color:var(--border2) transparent}
-.objv-passo{flex:0 0 min(86%,330px);padding:20px;scroll-snap-align:start}
-.objv-arraste{display:block;margin-top:2px;text-align:center;font-size:14px;color:var(--text3)}
-.objv-tudo{padding:24px 20px;margin-top:24px}
-.objv-tudo ul{grid-template-columns:minmax(0,1fr)}
-}
 @media(max-width:420px){.objv-fatos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.objv-fatos li:last-child{grid-column:1 / -1}}
+/* análise financeira (vendas/aplicar-analise.mjs) */
+.anl{background:var(--bg)}
+.anl-topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:52px;align-items:center}
+.anl h2{font-size:clamp(26px,3.4vw,38px)}
+.anl-topo .txt>p{margin-top:14px;color:var(--text2);font-size:17.5px}
+.anl-lista{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:11px}
+.anl-lista li{display:flex;gap:11px;align-items:flex-start}
+.anl-lista svg.i{flex:none;color:var(--green);margin-top:3px}
+.anl-planos{margin:22px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.anl-planos li{border:1px solid var(--border);border-radius:14px;padding:12px;background:var(--surface,#fff);font-size:14px;line-height:1.35;color:var(--text2)}
+.anl-planos b{display:block;margin-bottom:3px;font-size:15.5px;line-height:1.2;color:var(--green-ink)}
+.anl-topo .cta-row{margin-top:24px}
+.anl-topo .txt>p.anl-nota{margin-top:12px;font-size:14px;color:var(--text3)}
+.anl-visual .browser img,.anl-visual .phone img{display:block;width:100%;height:auto}
+@media(max-width:900px){.anl-topo{grid-template-columns:minmax(0,1fr);gap:34px}}
+@media(max-width:560px){.anl-planos{grid-template-columns:minmax(0,1fr);gap:8px}.anl-planos li{padding:9px 12px}.anl-planos b{display:inline;margin:0 6px 0 0;font-size:14.5px}}
+/* aparecer ao rolar (vendas/aplicar-analise.mjs): só com o script ligado (body.rv; a classe do <html> é do modo rola/sem-rola); sem ele, nada some */
+body.rv [data-rv]{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--rv-d,0s)}
+body.rv [data-rv].rv-on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){body.rv [data-rv]{opacity:1;transform:none;transition:none}}
+@media print{body.rv [data-rv]{opacity:1!important;transform:none!important;transition:none!important}}
 </style>
 
 <!-- medicao (vendas/aplicar-pagina-rapida.mjs): Google Analytics + Google Ads + Pixel da Meta; os arquivos chegam sem travar a página -->
@@ -787,47 +785,45 @@ fbq('track', 'PageView');
     </div>
   </div>
   <div class="wrap">
-    <h3 class="objv-sub" id="t-objetivo-passos">Do sonho ao plano, em quatro passos</h3>
-    <div class="objv-passos" role="group" aria-labelledby="t-objetivo-passos" tabindex="0">
-      <article class="objv-passo">
-        <div class="t"><span class="n" aria-hidden="true">1</span><h4>Defina em um minuto</h4><p>Escolha uma sugestão ou escreva o seu objetivo. Informe o valor total, quanto já tem e quanto quer guardar por mês: a data aparece enquanto você digita.</p></div>
-        <div class="f"><img src="obj-criar.webp" width="616" height="1022" alt="Formulário do objetivo com as sugestões casa própria, carro, viagem, moto, casamento, estudos e reserva de emergência, o valor total, quanto já tem guardado e quanto quer guardar por mês (exemplo)" loading="lazy" decoding="async"></div>
-      </article>
-      <article class="objv-passo">
-        <div class="t"><span class="n" aria-hidden="true">2</span><h4>Ligue a sua caixinha</h4><p>Marque na conta que aquela caixinha é para o objetivo. O saldo dela, já com o rendimento, entra sozinho no objetivo: guardou na caixinha, o gráfico anda.</p></div>
-        <div class="f"><img src="obj-caixinha.webp" width="564" height="1045" alt="Edição de uma caixinha com a opção “Esta caixinha é para um objetivo” marcada e o objetivo Entrada da casa escolhido (exemplo)" loading="lazy" decoding="async"></div>
-      </article>
-      <article class="objv-passo">
-        <div class="t"><span class="n" aria-hidden="true">3</span><h4>Compare os dois caminhos</h4><p>Uma linha mostra só guardando; a outra, deixando render no CDI ou na poupança. Toque no gráfico para ver quanto terá em cada mês ou abra a tabela.</p></div>
-        <div class="f"><img src="obj-caminho.webp" width="616" height="644" alt="Gráfico Caminho até o objetivo: só guardando, chega aos R$ 80 mil em janeiro de 2031; deixando render, em novembro de 2029 (exemplo)" loading="lazy" decoding="async"></div>
-      </article>
-      <article class="objv-passo">
-        <div class="t"><span class="n" aria-hidden="true">4</span><h4>Veja no Painel quanto falta</h4><p>Cada objetivo ganha um gráfico no Painel, com quanto já está completo, quanto falta e as duas datas. Você acompanha sem sair da tela principal.</p></div>
-        <div class="f"><img src="obj-painel.webp" width="616" height="891" alt="Cartão Meus objetivos no Painel, com três gráficos redondos: Entrada da casa, 25% completo; Carro novo, 28%; Viagem, 38% (exemplo)" loading="lazy" decoding="async"></div>
-      </article>
-    </div>
-    <p class="objv-arraste" aria-hidden="true">Arraste para o lado para ver os quatro passos</p>
-    <div class="objv-tudo">
-      <h3>Tudo o que o Meu objetivo faz</h3>
-      <ul>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Sugestões prontas: casa própria, carro, viagem, moto, casamento, estudos e reserva de emergência — ou o nome que você quiser</span></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>A data em que você chega lá só guardando e a data deixando o dinheiro render, lado a lado</span></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>100%, 110%, 120% ou outro % do CDI, ou a poupança, com as taxas do Banco Central</span></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Imposto de renda já descontado da previsão; desmarque se for LCI ou LCA</span></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Mude o valor por mês com um toque e veja a data mudar na hora</span></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Registre o que guardou, retirou ou rendeu: o gráfico anda junto</span></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Caixinhas ligadas ao objetivo, com saldo e rendimento atualizados sozinhos</span></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Gráfico do caminho até o objetivo, que também vira tabela</span></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Quanto já está completo, sempre à vista no Painel</span></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Quem divide as finanças com você vê e atualiza os mesmos objetivos (planos pagos)</span></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Salvo na sua conta, no celular e no computador</span></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>No Plano Gratuito, 1 objetivo; nos planos pagos, até 10 ao mesmo tempo</span></li>
-      </ul>
-    </div>
     <p class="objv-nota">As datas são estimativas com as taxas de hoje, que mudam com o tempo. O dinheiro fica onde você escolher guardar. Não é recomendação de investimento.</p>
   </div>
 </section>
 <!-- /meu-objetivo -->
+
+<!-- analise-financeira -->
+<!-- ════════ ANÁLISE FINANCEIRA ════════ -->
+<section class="anl" id="analise" aria-labelledby="t-analise">
+  <div class="wrap anl-topo">
+    <div class="txt">
+      <span class="kicker">Análise Financeira <span class="tag">Novo</span></span>
+      <h2 id="t-analise">Descubra para onde vai o seu dinheiro e onde dá para melhorar</h2>
+      <p>Escolha 1, 3, 6 ou 12 meses e receba um relatório completo do que entrou e do que saiu. A inteligência artificial escreve o diagnóstico e mostra onde dá para gastar menos.</p>
+      <ul class="anl-lista">
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Ganhos e gastos por categoria, com a média por mês</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Necessidades × o que não é essencial, com o peso na sua renda</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Onde gastar menos e quanto antes você chega aos seus objetivos</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Texto escrito com IA (Claude, da Anthropic), no app ou em PDF</span></li>
+      </ul>
+      <ul class="anl-planos" aria-label="Análise Financeira em cada plano">
+        <li><b>Plano Anual</b>1 análise de cada período por mês</li>
+        <li><b>Plano Mensal</b>1 análise de 1 mês por mês</li>
+        <li><b>Avulsa</b>Em qualquer plano, de R$&nbsp;57 (1 mês) a R$&nbsp;107 (12 meses)</li>
+      </ul>
+      <div class="cta-row"><a class="btn btn-primary" href="https://www.importmoney.com/import-finances?aba=analise&amp;entrar=signup" data-cta="analise">Ver um exemplo grátis<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      <p class="anl-nota">Lance todos os ganhos e despesas dos meses escolhidos. É educação financeira, não recomendação de investimento.</p>
+    </div>
+    <div class="visual anl-visual">
+      <div class="browser">
+        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="analise.webp" width="1280" height="900" alt="Relatório da Análise Financeira no Import Finances: análise de 3 meses com ganhos, gastos, quanto sobrou e quanto guardou, o diagnóstico, o que está indo bem, os pontos de atenção e a barra de necessidades, não essenciais e guardado (exemplo com números fictícios)" loading="lazy" decoding="async">
+      </div>
+      <div class="phone">
+        <img src="analise-celular.webp" width="488" height="1055" alt="Sugestões da Análise Financeira no celular, com quanto cada uma economiza por mês: menos delivery e restaurante, compras com a regra das 48 horas e roupas só o que falta (exemplo)" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /analise-financeira -->
 
 <!-- desafio-50-mil -->
 <!-- ════════ DESAFIO R$ 50 MIL ════════ -->
@@ -1622,6 +1618,7 @@ fbq('track', 'PageView');
     instalar: { ga: 'generate_lead', meta: 'Lead', nome: 'Instalar o app (Plano Gratuito)' },
     desafio: { ga: 'generate_lead', meta: 'Lead', nome: 'Desafio R$ 50 mil' },
     objetivo: { ga: 'generate_lead', meta: 'Lead', nome: 'Meu objetivo' },
+    analise: { ga: 'generate_lead', meta: 'Lead', nome: 'Análise Financeira' },
     'assinar-mensal': { ga: 'begin_checkout', meta: 'InitiateCheckout', nome: 'Plano Mensal' },
     'assinar-anual': { ga: 'begin_checkout', meta: 'InitiateCheckout', nome: 'Plano Anual' }
   };
@@ -1643,5 +1640,47 @@ fbq('track', 'PageView');
 })();
 </script>
 <!-- /medicao:cliques -->
+<!-- aparecer-ao-rolar:js -->
+<script>
+// As seções aparecem conforme a pessoa desce a página (vendas/aplicar-analise.mjs, 27/11/2026). Dentro da moldura do Wix quem rola é a
+// página de fora, mas o IntersectionObserver informa o que está à vista mesmo assim. O topo nunca some. Sem o observador, com "reduzir
+// movimento" ligado, na impressão ou se o observador não responder em 3 s, tudo fica visível. Depois de aparecer, o bloco volta ao normal.
+(function () {
+  var h = document.body;
+  if (!h || !window.IntersectionObserver || !document.querySelectorAll || !h.classList) return;
+  try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) { return; }
+  var SEL = ['main>section:not(.hero):not(.trust) .sec-head', '.objv-topo>*', '.objv-nota', '.anl-topo>*', '.d50>.wrap>*', '.spot .txt', '.spot .media',
+    '.grid3>*', '.grid4>*', '.steps>*', '.plan-gratis', '.plans>*', '.incl', '.faq>details', '.video-box', '.video-passos', '#video .cta-row', '.final .wrap>*'];
+  var alvos = [];
+  try { alvos = [].slice.call(document.querySelectorAll(SEL.join(','))); } catch (e) { return; }
+  if (!alvos.length) return;
+  var respondeu = false, io = null;
+  function normal(el) { el.removeAttribute('data-rv'); el.classList.remove('rv-on'); el.style.removeProperty('--rv-d'); }
+  function mostrar(el, atraso) {
+    if (atraso) el.style.setProperty('--rv-d', atraso + 's');
+    el.classList.add('rv-on');
+    setTimeout(function () { normal(el); }, atraso * 1000 + 1000);
+  }
+  function tudo() { if (io) io.disconnect(); for (var i = 0; i < alvos.length; i++) normal(alvos[i]); h.classList.remove('rv'); }
+  for (var i = 0; i < alvos.length; i++) alvos[i].setAttribute('data-rv', '');
+  h.classList.add('rv');
+  try {
+    io = new IntersectionObserver(function (es) {
+      respondeu = true;
+      for (var i = 0, k = 0; i < es.length; i++) {
+        var e = es[i];
+        if (e.isIntersecting && (e.intersectionRatio >= 0.12 || e.intersectionRect.height >= 80)) {
+          io.unobserve(e.target);
+          mostrar(e.target, Math.min(k++, 5) * 0.08);
+        }
+      }
+    }, { threshold: [0, 0.12, 0.25] });
+    for (var j = 0; j < alvos.length; j++) io.observe(alvos[j]);
+  } catch (e) { tudo(); return; }
+  setTimeout(function () { if (!respondeu) tudo(); }, 3000);
+  window.addEventListener('beforeprint', tudo);
+})();
+</script>
+<!-- /aparecer-ao-rolar:js -->
 </body>
 </html>

@@ -638,6 +638,24 @@ body.rv [data-rv].rv-on{opacity:1;transform:none;filter:none}
   body.rv [data-rv]{opacity:1;transform:none;filter:none;transition:none}
 }
 @media print{.vb-camada,.vb-chuva{display:none}body.rv [data-rv]{filter:none!important}}
+/* declare você mesmo / imposto de renda (vendas/aplicar-declare-ir.mjs) */
+.dir{background:var(--bg)}
+.dir-topo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:52px;align-items:center}
+.dir-topo .dir-visual{order:-1}
+.dir h2{font-size:clamp(26px,3.4vw,38px)}
+.dir-topo .txt>p{margin-top:14px;color:var(--text2);font-size:17.5px}
+.dir-lista{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:11px}
+.dir-lista li{display:flex;gap:11px;align-items:flex-start}
+.dir-lista svg.i{flex:none;color:var(--green);margin-top:3px}
+.dir-planos{margin:22px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dir-planos li{border:1px solid var(--border);border-radius:14px;padding:12px;background:var(--vidro,var(--surface,#fff));font-size:14px;line-height:1.35;color:var(--text2)}
+.dir-planos b{display:block;margin-bottom:3px;font-size:15.5px;line-height:1.2;color:var(--green-ink)}
+.dir-topo .cta-row{margin-top:24px}
+.dir-topo .txt>p.dir-nota{margin-top:12px;font-size:14px;color:var(--text3)}
+.dir-visual .browser img,.dir-visual .phone img{display:block;width:100%;height:auto}
+@media(min-width:901px){.dir-visual .browser{transform:perspective(1600px) rotateY(8deg) rotateX(3deg);transition:transform .8s cubic-bezier(.2,.7,.2,1)}.dir-visual:hover .browser{transform:none}}
+@media(max-width:900px){.dir-topo{grid-template-columns:minmax(0,1fr);gap:34px}.dir-topo .dir-visual{order:0}}
+@media(max-width:560px){.dir-planos{grid-template-columns:minmax(0,1fr);gap:8px}.dir-planos li{padding:9px 12px}.dir-planos b{display:inline;margin:0 6px 0 0;font-size:14.5px}}
 </style>
 
 <!-- medicao (vendas/aplicar-pagina-rapida.mjs): Google Analytics + Google Ads + Pixel da Meta; os arquivos chegam sem travar a página -->
@@ -913,6 +931,41 @@ fbq('track', 'PageView');
   </div>
 </section>
 <!-- /desafio-50-mil -->
+
+<!-- declare-ir -->
+<!-- ════════ DECLARE VOCÊ MESMO! (IMPOSTO DE RENDA) ════════ -->
+<section class="dir" id="declare-ir" aria-labelledby="t-declare-ir">
+  <div class="wrap dir-topo">
+    <div class="txt">
+      <span class="kicker">Imposto de Renda <span class="tag-beta">Beta</span></span>
+      <h2 id="t-declare-ir">Declare você mesmo o seu Imposto de Renda</h2>
+      <p>Importe os informes de rendimentos de 2026 do banco, da corretora e da empresa. O Import Finances organiza cada valor na ficha certa do programa da Receita e monta um passo a passo só para o que você tem.</p>
+      <ul class="dir-lista">
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Lê informes em PDF, TXT ou CSV no seu navegador; o CPF nunca é guardado</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Separa os valores por ficha: tributáveis, isentos, exclusiva e bens e direitos</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>O passo a passo muda com o que você importou: é só tocar em Próximo passo</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Copie com um toque o valor, o CNPJ e o texto de cada lançamento</span></li>
+      </ul>
+      <ul class="dir-planos" aria-label="Declare você mesmo! em cada plano">
+        <li><b>Plano Anual</b>Importar e passo a passo incluídos</li>
+        <li><b>Plano Mensal</b>Avulso de R$&nbsp;69,90, pagamento único</li>
+        <li><b>Plano Gratuito</b>Avulso de R$&nbsp;99,00, pagamento único</li>
+      </ul>
+      <div class="cta-row"><a class="btn btn-primary" href="https://www.importmoney.com/import-finances?aba=ir&amp;entrar=signup" data-cta="declareir">Conhecer a aba grátis<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      <p class="dir-nota">Em qualquer plano você vê o vídeo e baixa o programa da Receita. Fase Beta: a leitura dos informes é automática e pode errar, então confira cada valor no documento original. O app não calcula nem transmite o imposto e não substitui um contador; a responsabilidade pelas informações declaradas é sempre do contribuinte.</p>
+    </div>
+    <div class="visual dir-visual">
+      <div class="browser">
+        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="declare-ir.webp" width="1280" height="900" alt="Aba Declare você mesmo! no Import Finances com os informes importados: o resumo por ficha do programa da Receita (tributáveis, isentos, exclusiva/definitiva e bens e direitos) e a lista de lançamentos de cada informe (exemplo com valores fictícios)" loading="lazy" decoding="async">
+      </div>
+      <div class="phone">
+        <img src="declare-ir-celular.webp" width="488" height="1055" alt="Passo a passo do Declare você mesmo! no celular: os rendimentos tributáveis com fonte pagadora, CNPJ e valores, cada um com o botão Copiar, e o botão Próximo passo (exemplo com valores fictícios)" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /declare-ir -->
 
 <!-- ════════ DESTAQUES ════════ -->
 <section class="alt" id="recursos" aria-labelledby="t-recursos">
@@ -1617,6 +1670,7 @@ fbq('track', 'PageView');
     desafio: { ga: 'generate_lead', meta: 'Lead', nome: 'Desafio R$ 50 mil' },
     objetivo: { ga: 'generate_lead', meta: 'Lead', nome: 'Meu objetivo' },
     analise: { ga: 'generate_lead', meta: 'Lead', nome: 'Análise Financeira' },
+    declareir: { ga: 'generate_lead', meta: 'Lead', nome: 'Declare você mesmo (Imposto de Renda)' },
     'assinar-mensal': { ga: 'begin_checkout', meta: 'InitiateCheckout', nome: 'Plano Mensal' },
     'assinar-anual': { ga: 'begin_checkout', meta: 'InitiateCheckout', nome: 'Plano Anual' }
   };
@@ -1647,7 +1701,7 @@ fbq('track', 'PageView');
   var h = document.body;
   if (!h || !window.IntersectionObserver || !document.querySelectorAll || !h.classList) return;
   try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) { return; }
-  var SEL = ['main>section:not(.hero):not(.trust) .sec-head', '.objv-topo>*', '.objv-nota', '.anl-topo>*', '.d50>.wrap>*', '.spot .txt', '.spot .media',
+  var SEL = ['main>section:not(.hero):not(.trust) .sec-head', '.objv-topo>*', '.objv-nota', '.anl-topo>*', '.dir-topo>*', '.d50>.wrap>*', '.spot .txt', '.spot .media',
     '.grid3>*', '.grid4>*', '.steps>*', '.plan-gratis', '.plans>*', '.incl', '.faq>details', '.video-box', '.video-passos', '#video .cta-row', '.final .wrap>*'];
   var alvos = [];
   try { alvos = [].slice.call(document.querySelectorAll(SEL.join(','))); } catch (e) { return; }

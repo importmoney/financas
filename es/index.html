@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Import Finances — control de finanzas personales | Import Money</title>
+<meta name="description" content="Importa extractos, mira lo que tienes que pagar y cobrar, fija metas de ahorro y recibe un análisis financiero con IA. Empieza gratis.">
+<link rel="icon" href="../icone-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="canonical" href="https://financas.importmoney.com/es/">
+<!--idiomas--><link rel="alternate" hreflang="pt-BR" href="https://financas.importmoney.com/">
+<link rel="alternate" hreflang="en" href="https://financas.importmoney.com/en/">
+<link rel="alternate" hreflang="es" href="https://financas.importmoney.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://financas.importmoney.com/en/"><!--/idiomas-->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://financas.importmoney.com/es/">
+<meta property="og:title" content="Import Finances — control de finanzas personales | Import Money">
+<meta property="og:description" content="Importa extractos, mira lo que tienes que pagar y cobrar, fija metas de ahorro y recibe un análisis financiero con IA. Empieza gratis.">
+<meta property="og:image" content="https://financas.importmoney.com/compartilhar.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="628">
+<meta property="og:locale" content="es_LA">
+<meta name="theme-color" content="#030d09">
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<!--
+  IMPORT FINANCES — PÁGINA DE VENDAS (arquivo único: HTML + CSS + imagens embutidas, sem bibliotecas).
+  Pode ser colada num elemento "Incorporar código > HTML" do Wix ou hospedada em qualquer lugar.
+  Os botões dos planos pagos abrem o checkout na mesma aba; "Começar grátis" leva a criar a conta no app (Plano Gratuito). Os links internos funcionam dentro da moldura do Wix (veja o script do <head>).
+-->
+<script>
+// Roda no <head>, antes de a página aparecer: descobre se a página de FORA (a do Wix) rola quando um link daqui pede.
+// Dentro do Wix esta página fica numa moldura (iframe) de outro endereço e com a altura do conteúdo; então um link "#planos" comum não
+// move nada. O Chrome, o Edge, o Opera e o Samsung Internet rolam a página de fora quando o código chama scrollIntoView() no clique;
+// o Safari (e todo navegador do iPhone) bloqueia isso entre endereços diferentes. A classe resultante decide o que aparece:
+//   rola      → menu e botões que rolam até a seção
+//   sem-rola  → sem menu; "Ver planos e valores" abre os planos ali mesmo e o topo mostra "Começar grátis"
+(function () {
+  var h = document.documentElement, moldura = false, mesma = false, chromium = false;
+  try { moldura = window.top !== window; } catch (e) { moldura = true; }
+  if (moldura) { try { mesma = !!window.top.document; } catch (e) { mesma = false; } }
+  try { var u = navigator.userAgentData; chromium = !!(u && u.brands && u.brands.some(function (b) { return /chromium/i.test(b.brand); })); } catch (e) { chromium = false; }
+  var rola = !moldura || mesma || chromium;
+  h.className += (rola ? ' rola' : ' sem-rola') + (moldura && !mesma ? ' em-moldura' : '');
+})();
+</script>
+<script>
+/* A fonte entra sem travar a página: se o Google Fonts demorar ou for bloqueado, vale a fonte do sistema. */
+(function () {
+  try {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap';
+    document.head.appendChild(l);
+  } catch (e) { /* sem fonte extra */ }
+})();
+</script>
+
+<style>
+/* ───────── base compartilhada (página de vendas e página da política) ───────── */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --bg2:#f4f6f8; --bg3:#eef7f2;
+  --text:#16212b; --text2:#455a6b; --text3:#52667a;
+  --border:#dde3ea; --border2:#c3ced8;
+  --green:#16784f; --green2:#126543; --green-ink:#0f6a44; --green-dim:#e3f3ec; --green-line:#bfe3d1;
+  --shadow-sm:0 1px 2px rgba(20,40,60,.06),0 6px 18px rgba(20,40,60,.06);
+  --shadow:0 12px 34px rgba(20,40,60,.12);
+  --shadow-lg:0 26px 64px rgba(20,40,60,.18);
+  --font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --max:1160px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+/* fundo transparente: dentro da moldura do Wix, a folga abaixo do rodapé (se a altura do elemento for maior que a página) fica com a cor do site */
+body{margin:0;font-family:var(--font);font-size:17px;line-height:1.6;color:var(--text);background:transparent;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* na moldura a página não deve mostrar barra de rolagem própria (a altura certa do elemento a dispensa; é só uma rede de segurança) */
+html.em-moldura{scrollbar-width:none}
+html.em-moldura::-webkit-scrollbar{display:none}
+[hidden]{display:none!important}
+/* menu e botões que só rolam (.rola) × alternativas que funcionam sem rolar (.sem-rola): ver nav-head.js */
+html.sem-rola [data-so-rola],html.rola [data-so-sem-rola],html:not(.rola):not(.sem-rola) [data-so-sem-rola]{display:none!important}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--green)}
+h1,h2,h3{margin:0;line-height:1.14;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+p{margin:0}
+.lead,.cta-note,.sec-head p,.card p,.step p,.ans,.doc p{text-wrap:pretty}
+ul{margin:0;padding:0;list-style:none}
+svg.i{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+/* --ar: ajuste da página à altura da moldura do Wix (definido por nav.js; 0 fora da moldura). Positivo: a folga, quando a moldura é mais
+   alta que a página, é repartida entre as seções. Negativo: quando a moldura é mais baixa, as seções ficam mais justas (a margem negativa
+   come parte do espaço em cima e embaixo de cada uma) para a página não passar da moldura: se passasse, a moldura rolaria por dentro e, no
+   celular, o deslize do dedo ficaria preso nela em vez de rolar a página do Wix. */
+main section .wrap{padding-top:max(0px,var(--ar,0px));padding-bottom:max(0px,var(--ar,0px))}
+main>section:not(.hero):not(.trust)>.wrap{margin-top:min(0px,var(--ar,0px));margin-bottom:min(0px,var(--ar,0px))}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--green);color:#fff;padding:10px 16px;border-radius:10px;z-index:50;font-weight:700}
+.skip:focus{left:12px}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:8px}
+[tabindex="-1"]:focus{outline:none}
+section[id]{scroll-margin-top:84px}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border-radius:14px;border:2px solid transparent;font:inherit;font-weight:700;font-size:16.5px;line-height:1.25;text-align:center;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s,border-color .15s}
+.btn svg.i{width:20px;height:20px}
+.btn-primary{background:var(--green);color:#fff;box-shadow:0 10px 24px rgba(22,120,79,.30)}
+.btn-primary:hover{background:var(--green2);transform:translateY(-1px)}
+.btn-ghost{background:#fff;color:var(--green-ink);border-color:var(--green-line)}
+.btn-ghost:hover{background:var(--green-dim);border-color:var(--green)}
+.btn-block{width:100%}
+.btn-sm{min-height:44px;padding:8px 20px;font-size:15px}
+
+/* cabeçalho */
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.93);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--border)}
+.top .wrap{display:flex;align-items:center;gap:22px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:800;font-size:19px;letter-spacing:-.01em;line-height:1.1}
+.brand svg{width:34px;height:34px;flex:none}
+.brand b{color:var(--green)}
+.brand span{white-space:nowrap}
+.brand small{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:9.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-top:2px}
+@media(max-width:560px){.brand small{display:none}}
+.top-dir{margin-left:auto;display:flex;align-items:center;gap:26px}
+.nav{display:flex;gap:26px}
+.nav a{color:var(--text2);text-decoration:none;font-weight:600;font-size:15px}
+.nav a:hover{color:var(--green)}
+@media(max-width:860px){.nav{display:none}}
+@media(max-width:380px){.top .wrap{gap:10px;padding:0 14px}.brand{font-size:17px;gap:8px}.brand svg{width:30px;height:30px}.btn-sm{padding:8px 14px;font-size:14.5px}}
+
+/* blocos de seção */
+section{padding:76px 0;background:var(--bg)}
+.alt{background:var(--bg2)}
+.sec-head{text-align:center;max-width:740px;margin:0 auto 44px}
+.sec-head h2{font-size:clamp(26px,3.6vw,38px)}
+.sec-head p{margin-top:14px;color:var(--text2);font-size:18px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--green-dim);color:var(--green-ink);font-weight:700;font-size:13.5px;padding:7px 14px;border-radius:99px;margin-bottom:20px}
+.kicker{display:block;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--green-ink);margin-bottom:10px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:26px;box-shadow:var(--shadow-sm)}
+.ico{width:48px;height:48px;border-radius:14px;background:var(--green-dim);color:var(--green);display:grid;place-items:center;margin-bottom:16px}
+.ico svg.i{width:26px;height:26px}
+.card h3{font-size:19px;letter-spacing:-.01em}
+.card p{margin-top:10px;color:var(--text2);font-size:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:960px){.grid4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){.grid3{grid-template-columns:1fr}}
+@media(max-width:560px){
+  .grid4{grid-template-columns:1fr}
+  section{padding:46px 0}
+  body{font-size:16px}
+  /* cartões pequenos viram "ícone ao lado do texto": a página fica mais curta no celular */
+  .grid3 .card,.grid4 .card{display:grid;grid-template-columns:48px 1fr;column-gap:14px;align-items:start;padding:20px 18px}
+  .grid3 .card .ico,.grid4 .card .ico{grid-column:1;grid-row:1 / span 2;margin:0}
+  .grid3 .card h3,.grid4 .card h3,.grid3 .card p,.grid4 .card p{grid-column:2}
+  .grid3 .card p,.grid4 .card p{margin-top:6px}
+  .sec-head{margin-bottom:30px}
+}
+.tag{display:inline-block;margin-left:6px;vertical-align:middle;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#fff3cd;color:#7a4b00;padding:2px 9px;border-radius:99px}
+.fine{font-size:13.5px;line-height:1.45;color:var(--text3)}
+
+/* chamada final */
+.final{background:linear-gradient(180deg,#e8f6ef 0%,#f4faf7 100%);border-top:1px solid var(--green-line);text-align:center;padding:76px 0}
+.final h2{font-size:clamp(27px,4vw,42px);max-width:18em;margin:0 auto}
+.final p{margin:16px auto 0;max-width:34em;color:var(--text2);font-size:18px}
+.final .cta-row{justify-content:center}
+
+/* rodapé */
+.foot{background:#fff;border-top:1px solid var(--border);padding:34px 0 40px;font-size:14px;color:var(--text3)}
+.foot .wrap{display:grid;gap:14px}
+.foot .brand{font-size:17px}
+.foot p{max-width:62em}
+.foot strong{color:var(--text)}
+.foot-links{display:flex;flex-wrap:wrap;gap:0 24px}
+.foot-links a{display:inline-block;padding:2px 0}
+.foot-links a.foot-ig{display:inline-flex;align-items:center;gap:7px}
+.foot-ig svg{width:18px;height:18px;flex:none}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+
+/* ───────── topo (hero) ───────── */
+.hero{background:linear-gradient(180deg,#f1f9f5 0%,#ffffff 100%);padding:56px 0 44px;overflow:hidden}
+/* só a horizontal é cortada: o quadro de planos (.planos-rapidos) pode passar do fim do topo sem ser cortado */
+@supports (overflow:clip){.hero{overflow:visible;overflow-x:clip}}
+.hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:52px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,54px)}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--text2);margin-top:20px;max-width:35em}
+.cta-note{margin-top:14px;font-size:14.5px;color:var(--text3);max-width:34em}
+.checks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:15px;color:var(--text2)}
+.checks li{display:flex;gap:8px;align-items:center}
+.checks svg.i{color:var(--green);width:18px;height:18px}
+.visual{position:relative;isolation:isolate;padding-bottom:30px}
+.visual::before{content:"";position:absolute;inset:6% 0 0 12%;background:radial-gradient(closest-side,#cfeadb,rgba(207,234,219,0));z-index:-1}
+.browser{background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lg);overflow:hidden}
+.browser-bar{display:flex;gap:6px;padding:10px 14px;background:#f1f4f7;border-bottom:1px solid var(--border)}
+.browser-bar i{width:10px;height:10px;border-radius:50%;background:#cbd5de}
+.phone{position:absolute;right:0;bottom:0;width:27%;min-width:112px;border:5px solid #17232d;border-radius:26px;overflow:hidden;background:#fff;box-shadow:var(--shadow-lg)}
+@media(max-width:900px){
+  .hero{padding:36px 0 30px}
+  .hero .wrap{grid-template-columns:1fr;gap:34px}
+  .visual{max-width:620px;margin:0 auto;width:100%}
+}
+@media(max-width:560px){
+  .browser{display:none}
+  .visual{padding:0;max-width:280px}
+  .phone{position:relative;width:100%;min-width:0}
+  .cta-row .btn{width:100%}
+}
+
+/* ───────── entrar na plataforma (botão "Entrar" no topo; em tela estreita, uma faixa fina acima do cabeçalho) ───────── */
+.top-acoes{display:flex;align-items:center;gap:10px}
+.btn-xs{min-height:34px;padding:4px 16px;font-size:14px;border-radius:11px}
+.faixa-entrar{display:none;background:var(--green-dim);border-bottom:1px solid var(--green-line);font-size:14px;line-height:1.3;color:var(--text2)}
+.faixa-entrar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:7px;padding-bottom:7px}
+/* o menu de seções precisa de mais largura agora que há dois botões: some um pouco antes (a base esconde em 860 px) */
+@media(max-width:940px){.nav{display:none}}
+@media(max-width:520px){.faixa-entrar{display:block}.top-entrar{display:none}}
+
+/* ───────── quadro de planos do topo (modo "sem-rola": abre no lugar, sem rolar a página) ───────── */
+.cta-wrap{position:relative}
+.planos-rapidos{position:absolute;z-index:25;top:calc(100% + 12px);left:0;width:min(560px,100%);background:#fff;border:1px solid var(--green-line);border-radius:20px;box-shadow:var(--shadow-lg);padding:20px 18px 18px}
+.pr-tit{font-weight:800;font-size:18px;line-height:1.25;padding-right:44px}
+.pr-tit span{display:block;font-weight:600;font-size:14px;color:var(--text2);margin-top:3px}
+.pr-fechar{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:var(--bg2);color:var(--text);font:inherit;font-size:24px;line-height:1;cursor:pointer}
+.pr-fechar:hover{background:var(--green-dim)}
+.planos-rapidos ul{margin-top:14px;display:grid;gap:10px}
+.planos-rapidos li{display:grid;grid-template-columns:1fr auto auto;gap:8px 14px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:14px}
+.planos-rapidos li.feat{border:2px solid var(--green);background:#f6fbf8}
+.pr-nome{font-weight:700;line-height:1.3}
+.pr-nome small{display:block;font-weight:500;font-size:13.5px;color:var(--text2)}
+.pr-preco{font-weight:800;font-size:18px;white-space:nowrap}
+.pr-preco small{font-weight:600;font-size:13.5px;color:var(--text2)}
+@media(max-width:560px){
+  .planos-rapidos{padding:18px 12px 12px}
+  .planos-rapidos li{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:10px}
+  .pr-nome{grid-column:1 / -1}
+  .pr-nome small{display:inline;margin-left:6px}
+  .pr-preco{font-size:17px}
+  .planos-rapidos li .btn{width:auto;min-width:104px;padding-left:14px;padding-right:14px}
+}
+
+/* ───────── faixa de confiança ───────── */
+.trust{background:#fff;border-bottom:1px solid var(--border);padding:22px 0}
+.trust ul{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 24px}
+.trust li{display:flex;gap:12px;align-items:center;font-size:14.5px;line-height:1.35;color:var(--text2)}
+.trust svg.i{width:28px;height:28px;color:var(--green)}
+@media(max-width:900px){.trust ul{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.trust ul{grid-template-columns:1fr}}
+
+/* ───────── destaques com imagem ───────── */
+.spot{padding:40px 0}
+.spot .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.spot .media{order:-1}
+.spot.rev .media{order:0}
+.spot h3{font-size:clamp(23px,3vw,32px)}
+.spot .txt>p{margin-top:14px;color:var(--text2)}
+.spot ul{margin-top:20px;display:grid;gap:11px}
+.spot li{display:flex;gap:11px;align-items:flex-start;color:var(--text)}
+.spot li svg.i{color:var(--green);margin-top:3px}
+.shot{background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.media.narrow{max-width:430px;width:100%;margin:0 auto}
+@media(max-width:900px){
+  .spot{padding:28px 0}
+  .spot .wrap{grid-template-columns:1fr;gap:26px}
+  .spot .media,.spot.rev .media{order:0}
+}
+@media(max-width:700px){.media.imp .shot{max-width:300px;margin:0 auto}}
+
+/* ───────── passos ───────── */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:passo}
+.step{position:relative;background:#fff;border:1px solid var(--border);border-radius:20px;padding:30px 26px 26px;box-shadow:var(--shadow-sm)}
+.step::before{counter-increment:passo;content:counter(passo);position:absolute;top:-18px;left:24px;width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center;box-shadow:0 6px 14px rgba(22,120,79,.3)}
+.step h3{font-size:20px;letter-spacing:-.01em}
+.step p{margin-top:10px;color:var(--text2);font-size:16px}
+@media(max-width:820px){.steps{grid-template-columns:1fr;gap:30px}}
+
+/* ───────── planos ───────── */
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;align-items:stretch;max-width:880px;margin:0 auto}
+.plan{position:relative;display:flex;flex-direction:column;gap:16px;background:#fff;border:1px solid var(--border);border-radius:24px;padding:30px 26px;box-shadow:var(--shadow-sm)}
+.plan.feat{border:2px solid var(--green);box-shadow:var(--shadow);padding-top:36px}
+.badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;font-weight:800;font-size:13px;padding:6px 18px;border-radius:99px;white-space:nowrap;box-shadow:0 6px 14px rgba(22,120,79,.3)}
+.plan h3{font-size:23px}
+.plan .dur{margin-top:-8px;color:var(--text2);font-size:15px}
+.preco{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.preco .rs{font-size:20px;font-weight:700;margin-right:5px;vertical-align:top;position:relative;top:6px}
+.preco .per{font-size:17px;font-weight:600;color:var(--text2);letter-spacing:0;margin-left:2px}
+.preco-nd{display:block;font-size:19px;font-weight:700;color:var(--text2);line-height:1.3;padding:8px 0}
+.eco{align-self:flex-start;margin-top:-4px;font-size:13.5px;font-weight:700;line-height:1.3;color:var(--green-ink);background:var(--green-dim);border-radius:12px;padding:6px 13px}
+.plan ul{display:grid;gap:10px;font-size:15.5px}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li svg.i{color:var(--green);margin-top:3px}
+.plan .btn{margin-top:auto}
+@media(max-width:900px){
+  .plans{grid-template-columns:1fr;max-width:480px;margin:0 auto}
+  .plan.feat{order:-1}
+}
+.incl{margin-top:46px;background:#fff;border:1px solid var(--border);border-radius:22px;padding:30px;box-shadow:var(--shadow-sm)}
+.incl h3{font-size:21px;margin-bottom:18px}
+.incl ul{display:grid;grid-template-columns:repeat(2,1fr);gap:13px 36px}
+.incl li{display:flex;gap:11px;align-items:flex-start}
+.incl li svg.i{color:var(--green);margin-top:3px}
+.plan-gratis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:18px 34px;align-items:center;margin:0 0 34px;background:#fff;border:1px solid var(--border);border-radius:24px;padding:26px 30px;box-shadow:var(--shadow-sm)}
+.plan-gratis h3{font-size:23px;margin-top:10px}
+.plan-gratis .preco{margin-top:8px}
+.plan-gratis .dur{margin-top:6px;color:var(--text2);font-size:15px}
+.plan-gratis ul{display:grid;gap:10px;font-size:15.5px}
+.plan-gratis li{display:flex;gap:10px;align-items:flex-start}
+.plan-gratis li svg.i{color:var(--green);margin-top:3px}
+.plan-gratis li.pg-nao{color:var(--text2)}
+.plan-gratis li.pg-nao svg.i{color:var(--text2)}
+.tag.tag-verde{margin-left:0;background:var(--green-dim);color:var(--green-ink)}
+@media(max-width:900px){.plan-gratis{grid-template-columns:1fr;max-width:480px;margin:0 auto 26px;padding:28px 24px}.plan-gratis .btn{width:100%}}
+@media(max-width:700px){.incl ul{grid-template-columns:1fr}.incl{padding:24px 20px}}
+
+/* ───────── perguntas ───────── */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+details{background:#fff;border:1px solid var(--border);border-radius:16px}
+details[open]{border-color:var(--green-line);box-shadow:var(--shadow-sm)}
+summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:700;font-size:17px;display:flex;gap:16px;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary svg.i{width:22px;height:22px;color:var(--green);transition:transform .2s}
+details[open] summary svg.i{transform:rotate(180deg)}
+.ans{padding:0 22px 20px;color:var(--text2);font-size:16px}
+/* instalar-app:css */
+.ia-ancora{position:relative}
+.cta-app{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:14px}
+.cta-app small{color:var(--text2);font-size:14px;font-weight:500}
+.btn-app{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:9px 16px;border-radius:12px;border:1.5px dashed var(--green-line);background:transparent;color:var(--green-ink);font:inherit;font-weight:700;font-size:15.5px;line-height:1.25;cursor:pointer;transition:background .15s,border-color .15s}
+.btn-app:hover{background:var(--green-dim);border-color:var(--green);border-style:solid}
+.btn-app:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.btn-app[aria-busy="true"]{border-style:solid;background:var(--green-dim)}
+.btn-app svg.i{color:var(--green)}
+.pg-acoes{display:grid;gap:10px;justify-items:stretch}
+.pg-acoes .btn-app{width:100%}
+.instalar-app{position:absolute;z-index:26;left:0;top:calc(100% + 10px);width:min(440px,calc(100vw - 16px));background:#fff;border:1px solid var(--green-line);border-radius:20px;box-shadow:var(--shadow-lg);padding:20px 18px 18px;text-align:left;color:var(--text)}
+.instalar-app[hidden]{display:none}
+.ia-fechar{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:var(--bg2);color:var(--text);font:inherit;font-size:24px;line-height:1;cursor:pointer}
+.ia-fechar:hover{background:var(--green-dim)}
+.ia-tit{display:block;font-weight:800;font-size:18px;line-height:1.25;padding-right:44px;outline:none}
+.ia-txt{margin-top:8px;color:var(--text2);font-size:15px;line-height:1.5}
+.ia-passos{margin:12px 0 0;padding:0;list-style:none;counter-reset:ia;display:grid;gap:9px}
+.instalar-app .ia-passos li{display:block;position:relative;padding-left:36px;font-size:15px;line-height:1.5;counter-increment:ia;color:var(--text)}
+.instalar-app .ia-passos li::before{content:counter(ia);position:absolute;left:0;top:-1px;width:26px;height:26px;border-radius:50%;background:var(--green-dim);color:var(--green-ink);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.ia-nota{margin-top:10px;font-size:14px;line-height:1.5;color:var(--text2)}
+.ia-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ia-acoes .btn{width:auto;min-height:44px}
+.ia-rodape{margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:13.5px;line-height:1.45;color:var(--text2)}
+.ia-link{display:block;width:100%;margin-top:10px;padding:8px 10px;border:1px solid var(--border);border-radius:10px;font:inherit;font-size:13px;color:var(--text)}
+.ia-ic{width:19px;height:19px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:560px){.cta-app{justify-content:center;text-align:center}.cta-app .btn-app{width:100%}.instalar-app{padding:18px 14px 14px}}
+/* /instalar-app:css */
+
+/* lembrete no celular: a tela é desenhada em HTML, sem imagem */
+.lembrete-media{display:flex;justify-content:center}
+.cel{position:relative;width:min(300px,100%);height:560px;border-radius:40px;border:10px solid #1b2420;background:radial-gradient(120% 70% at 20% 0%,#1d6b4c 0%,rgba(29,107,76,0) 60%),radial-gradient(90% 60% at 100% 100%,#3a2f0a 0%,rgba(58,47,10,0) 60%),#07110c;box-shadow:var(--shadow-lg);overflow:hidden;color:#fff;font-family:var(--font)}
+.cel::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:92px;height:24px;border-radius:999px;background:#000}
+.cel-hora{position:absolute;top:64px;left:0;right:0;text-align:center}
+.cel-hora small{display:block;font-size:14px;font-weight:600;opacity:.85}
+.cel-hora b{display:block;font-size:66px;font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.cel-notif{position:absolute;left:12px;right:12px;top:214px;display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:18px;background:rgba(245,250,247,.16);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.cel-notif .ico,.cel-app .ico{flex:none;display:grid;place-items:center;border-radius:9px;background:#041e13}
+.cel-notif .ico{width:36px;height:36px}
+.cel-notif .ico svg{width:26px;height:26px}
+.cel-notif p{margin:0;font-size:13px;line-height:1.3}
+.cel-notif .topo{display:flex;justify-content:space-between;gap:8px;opacity:.85;font-size:12px}
+.cel-notif .tit{font-weight:800;margin-top:2px}
+.cel-notif .sub{opacity:.8;font-size:12px}
+.cel-app{position:absolute;bottom:34px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;opacity:.95}
+.cel-app .ico{position:relative;width:60px;height:60px;border-radius:15px;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.cel-app .ico svg{width:42px;height:42px}
+.cel-app .num{position:absolute;top:-8px;right:-8px;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:#ff3b30;color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;border:2px solid #07110c}
+@media (max-width:420px){.cel{height:520px}.cel-hora b{font-size:58px}.cel-notif{top:196px}}
+
+/* whatsapp-beta (vendas/aplicar-whatsapp-beta.mjs) */
+.tag-beta{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#ffd23f;color:#1a1400;font-size:11px;font-weight:800;letter-spacing:.04em;vertical-align:1px}
+.wpp-nota{margin-top:16px;font-size:14px;color:var(--text2);border-left:3px solid #e0b100;padding-left:10px}
+.wpp-media{position:relative;display:flex;justify-content:center;align-items:center;min-height:520px;min-width:0}
+.wpp-cel,.wpp-app{box-sizing:border-box}
+.wpp-cel{position:relative;flex:none;width:min(270px,100%);height:500px;border-radius:38px;border:10px solid #1b2420;background:#0b141a;overflow:hidden;color:#e9edef;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.wpp-cel::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:999px;background:#000;z-index:2}
+.wpp-topo{display:flex;gap:10px;align-items:center;padding:40px 14px 10px;background:#1f2c34}
+.wpp-topo .ico{flex:none;width:34px;height:34px;border-radius:50%;background:#041e13;display:grid;place-items:center}
+.wpp-topo .ico svg{width:24px;height:24px}
+.wpp-topo b{display:block;font-size:14px;line-height:1.2}
+.wpp-topo small{display:block;font-size:11px;opacity:.75}
+.wpp-chat{position:absolute;left:0;right:0;top:94px;bottom:58px;padding:14px 10px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;background:#0b141a}
+.wpp-dia{align-self:center;font-size:11px;padding:3px 10px;border-radius:8px;background:#182229;color:#8696a0}
+.wpp-msg{align-self:flex-end;max-width:84%;background:#005c4b;border-radius:10px 10px 2px 10px;padding:7px 9px 5px;font-size:15px;line-height:1.3}
+.wpp-msg p{margin:0}
+.wpp-msg span{display:flex;justify-content:flex-end;align-items:center;gap:3px;margin-top:2px;font-size:10.5px;color:#9fd8c9}
+.wpp-msg svg{width:16px;height:10px;color:#53bdeb}
+.wpp-campo{position:absolute;left:8px;right:8px;bottom:12px;height:38px;border-radius:999px;background:#1f2c34;color:#8696a0;font-size:13px;display:flex;align-items:center;padding:0 16px}
+.wpp-app{position:absolute;right:0;top:118px;width:min(300px,62%);background:var(--surface,#fff);border:1px solid var(--border);border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.28);padding:12px}
+.wpp-app-tit{margin:0 0 8px;font-weight:800;font-size:14px;color:var(--text)}
+.wpp-app-tit small{margin-left:4px;font-weight:600;color:var(--text3)}
+.wpp-app ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.wpp-app li{display:flex;gap:8px;align-items:center;min-width:0;padding:7px 8px;border-radius:10px;font-size:12px}
+.wpp-app li.novo{background:var(--green-dim);box-shadow:inset 0 0 0 1px var(--green)}
+.wpp-app .emo{font-size:16px;line-height:1}
+.wpp-app .d{flex:1;min-width:0}
+.wpp-app .d b{display:block;font-size:13px;color:var(--text)}
+.wpp-app .d small{display:block;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wpp-app em{display:inline-block;margin-left:4px;padding:0 6px;border-radius:999px;font-style:normal;font-size:10px;font-weight:800;line-height:16px;vertical-align:1px;color:#fff;background:#1a7f4b}
+.wpp-app .v{font-weight:800;white-space:nowrap}
+.wpp-app .v.neg{color:var(--red,#c62828)}
+.wpp-app .v.pos{color:var(--green)}
+@media(max-width:860px){.wpp-media{flex-direction:column;min-height:0;gap:14px}.wpp-app{position:static;width:100%;max-width:320px}}
+
+/* logo oficial nos celulares (vendas/aplicar-logo-oficial.mjs) */
+span.ico.ico-logo{background:#011a14 url(data:image/webp;base64,UklGRi4MAABXRUJQVlA4ICIMAABwOgCdASq0ALQAPjEYikOiIaESuKz4IAMEpu4W/Q9Rl9ldrnxX49fxj9qvmpsD9J/AHKGnF6lfyP9J/J75r+irzAP0N/pf8j/cv+ud5XzAfwn+kf9D+oe7X+s3mze4B/PP9T1lvoAfrr6r3+k/b74Gv2j/bL4BP5t/bf+H+f/cAegB//+07/pnbNwSHMg8n8Dv4p+E/un2qftHzl/ILUC/Dv5Z/bPyc9qN6Zw/oA/Pf7J/teMvxAPyz41qgB+evVb/qf/X/gPyA9mv0D/6vcC/nf9k/5XYg9Jf90CbhBtV4tPmDaFFKvc43uWavCgfq1TDaqNhO7hf/zNKb9Db0Pa+jAnsCa8CkUTT+1VvwtlXhpT9f+pZ/oeJBQPQg81V88Y3wN3qrPhyero16jqQccAwVN2fNY0oDmaq/zZGiLWElleiCsSrbOLD1BFbWMhJbZke6URa7fQnBEOV5Cko+md9UWuxagcT3NxIrqy0f/cie7sxFqeIMnNuxeUqnb/IJp0h6v76oj3YgE1WcOT6fufQWddo+pPK1i6pxeTrkJAvR9qWSDRMwKDhL4mX3lLtoPqK7htKyidctCDRND1Osa8kwH25V6Kx/yhIf1hKbA6mG1q+znfafMG1Xi09UAD+/6ds38Ba/srgAA4WELilQPnH9frBOqqLDADJMkjKO2Se//yJH/dE+7B8kCh9Qay1HkrHqNkQDvokTmU8F4qcL/QWvdawolRuzCwMd0lBp6cjB1jrqOe9558+xJMUbFiu06ZmNh9F5+mgbwELr+8PuxuVslkUxCxrICU0/89dLFj+ls1av0h02Vl/7yz4aFNiQGAY18S515LbJ2YyaPDFdVhKCACmexTbaYXbEplRwagB45L0KUfAw1292nlxrwGZQ5FbWH3j9XFV5TqLqQXZJ34rYffsEu1LsJfI+9Fi/WzdLE39nzdvkI+o97LIlOB0wOpxAgbzoyFXqGiTb4hYfGmFITCCqB0k1SERuVbTAZkVaoCb6wPYMgvZlkEMqt1LMlmNVLkS8SqdMn/iPdiRBij+UditJUBDmnAWNzDajBmmtSqwKVwhijctuqdGQpnfN9HT+8mDjsofsGK8E/tJvR/jXPsV17Jtfjxz3xtsHrP7m+LxtRUmIgAFDMwMTsShXM11od5HocRP14XaQIB4HeLb4VnEOQgMah9f89R5VVzDJ+Opy3ITa+Uh09t8k72daJoxvyNMUSw8bje9/DuQkxbp9gukheRiWubMDLtUwDq9vFeP80OkLVSrI7GOueXw9s6CP9GgHsw8rF7LyVknHCFCI+Pe2JHkvikioZmyJ3FvQxo6GG4w7XJCVf0syLzMX1qWiW8PICLShGOM9GVLRXSCJQVngln2QXYy/4M/+ZzEVhhFm8IkjWnQMmG2KKPmMJiJv/U/KwjQ79xLbaqEZVOT3T1JOHeaflWqcfKskLRgasZfxkNlSzwboWDqHFUxJ4H8TsKtu5D4vjjJ8BCpRbNhHapPoyan/9hYO1HqwRjxxGS0eHIe9jbHH1Rbc26hATj/NlfDbEP7+lxkxDGBIFGvs+62YOhURcjC86lni5lP51rr2SiZxpJ/wwZk1THnpehBkaFU59mm1CJgcpSoW1Lkf8Jo4y6ExWPps0THSYafyqhBVW9P3gf9yPYSgHXc02XNk388fmISOAHtaAvK9LE0AP2bPv2J47lRr48pyUz3I9fkRNZOqmfC9yOrd9OHBHm2n71ekcH3PReyvqFJZYqf6G7Eu3H/WjcUv5LSVx/txJwKbOJlqANLApmvhYlOaf5TCO3/fBXfy7QeCNrbnmUMK4ObAyy2eovvIexhRwkeZk5Ngv6j9m4IHfmyvGSkMxErHHqIObMaklzPMvf9q7/FDJYEPO6XDkrKDzr6dVrT5W8U7xIrXLkrvgC4I8LKFbJ2Bem3ykmaQUhJOLB7Ogslje4XjfscpHEHPYnzsW0b2GZJ8MM7r9UaziGGFP/FaJJcfsoLd3wKR//xihFP5673Ont61TNkkzS8R0gvbNCjRDazmGlcby5f1Km/XBhXH7TqQRdzIaPo4kSaD1LYZUdGGPP80M5kHHdvEFtjerYZVOA1FMdTBW77j/y5aUReKZhEEkapXEKHroY1grgYpYCrH5zZ79IvtQBFVHAc+bsKhiizNTEEZLRwEZAFEBRoXtwwIGQbBGZQoBA0vCYAFxOGFlhubnUa/STlZklfsloBsaVhM/F07vIuwNvXKaq5ylTfelqLFM4QGMx2gf5ilip0i7m7bHj+or+9OGN29rD77ZuDsuOKk+8kCQOVc4y4eJF7Y+fIIxLn1jDkfZAbcI5f990rQZLuZqbn/6sP5CwjKNXjub4VXB9DHzQWd9X1PigrirgaUF8zfF3w0lYq9uY1azOttAe+7aO+BkVf/CtOMjKTCbRdNdFQ14mCvemvprzl5ixG+0gHA7IRtalYTOQFyPkHa9RAnRMC5ErhrvA7+F73EP6IfhfOhOkPU8D0Zath14r3qnGsq4M92UII7qoNgc33+k00YgYz+YYaedX+Bi8u3xFKFKXllS79rZy6Dwx1jbe8r05/R6IHzeysAI8fVNpGHHDoFn2DxKR2oJQdCPEC+oHKlR2cGfGINSn7OcVODD6RNc8XCFoI4POlilnuWcDMwgTxBW/XNX2bnv4ekWH1HJXy5sFxm3ZEBjvowjsVByOqQ3UO1HkEMhCUihq9mpnc6CeY3SuJBpPhXAd/8aaJQ+hph+YgNur63xl79kHA454S1KKl/4pYyYHlsGyzz8HBg9fJT2ym7PmlfZT+q/qNEaMfvAsjxR38JtfqV+5fG5n7a0JNay7iGUsLEQoxoF7cL+ozoWHUHjYtP8gL0oo/Ex/7PNOl97fkM/Ex9b181hCgVYQEBQ2r5V3749vRfJTNb6ACdPF/2d4okoczkEgPW0uV4iSwzdlu4fcJZaPhxc/AnWh4zbzXfVvFzppa+gTU3Pp6S4UWLuajTO/pZJJgN4IIcwRBpexlDTSQ/jVrE+r9xFU3xlsZ5V/A9Swc+GnkbOxSII5CmTB/5FcFJTcekgs7mOpptIbKaFYbIntaqy7JtUqgdZ8xnQ6x0oSbaapNNkSYAxJcdB5w/9CF1vGOOXMi21BxMK0Rvfwof4P8B1YDq/SmqrE+rmIxZOYEjtTHgLqVC5LLi63wYQkS31A5hm3rZzwHCEduDF7gNobmPMMZVvXUAN/HwFqd7PVaC90NVlpWYIrK8ea4mDLi0LBo08/Cn0kBSR00J2XBf2/zyj7NXAxEk2oExVZQmmgXr15dUH6P/zWxaORh6P6NG5H3mau4I2S7hW0fl5mpE+GUcq+4mPJI54zTBabvXxCrtUUxxPe4SNcwRCamEOuNdm5S5uv9k1X9IRJBoTMNNaX485HgQH67uEmO0fBzRoRtwGcciUd5eUgQkaNqD7kzmxc14ul2mjaFI2Jvsx/JWsa/zFaP95J9+JT5nppASO2mBZdxNdVWEtsOfR3KjZcnr1cX8cNPXUVviegOhPa8jm7MjUd8A6OZVmN/I1whZMyqepQWtWVGYHjomA2ZhmIBQfcH+w0My7UBLusE5A6CFZZPH7F5OSLfqt3tz/ltb5GuRhEZYvMg6ed7D7JhJwJa8dLU8TQPQw3msvgGZSjDOwTrVKD2xQJaXCuCSDmRH4fcAhdUNWsd54b6qE5qcHUIUYhUXwwMsaAP21VnIuGpa/BOtZr+TgR4bJ7cnNvgGZnT4J7OE5gfcCGGaszN1RXT4B+w4W8UNgwUEK+iM0HgAFMVha88Dmea4kCNohRI0av+tlu8WESYpN3j4S5FsyZAY0eo2wj1erYU93LKkvuzbHhJ6aaZsH5fy2XoZT+P8n/ynwrZX5Mgw+X9CDl79QHP8Ky6MZMjfp//OJUP2ufiYZllUsFHPKSMbeI0/eZSgvsP1oJ8oXMNM11dVTQHI70XeNIubQ9y33TLOQCo+w2NZUUKWRQKDp1aaWjx1hLV26gqWWSK5jqNOxcgPLtmXDTwG917tD30XfblCmMEcMAvh/5A6zKdX2W0XLFzaTQPPba9fKYcI6uJFB5U+dnbzOQ2x1EHxx+At9dQFlOlwYxCR0KEv3s1iTd5y2VNcKpnhzhDyBsI5Gng1HmBDgAAAAAAAAAA) center/cover no-repeat}
+a.btn-app{text-decoration:none}
+/* desafio R$ 50 mil (vendas/aplicar-desafio.mjs) */
+.d50{background:radial-gradient(ellipse 70% 60% at 78% 40%,var(--green-dim),rgba(0,0,0,0) 70%),var(--bg2)}
+.d50>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:52px;align-items:center}
+.d50 h2{font-size:clamp(26px,3.4vw,38px)}
+.d50 .txt>p{margin-top:14px;color:var(--text2);font-size:17.5px}
+.d50-fatos{margin:22px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.d50-fatos li{border:1px solid var(--border);border-radius:14px;padding:12px;background:var(--surface,#fff)}
+.d50-fatos b{display:block;font-size:19px;line-height:1.2;letter-spacing:-.01em;color:var(--green-ink)}
+.d50-fatos small{display:block;margin-top:3px;font-size:13.5px;line-height:1.3;color:var(--text2)}
+.d50-lista{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:11px}
+.d50-lista li{display:flex;gap:11px;align-items:flex-start}
+.d50-lista svg.i{flex:none;color:var(--green);margin-top:3px}
+.d50 .cta-row{margin-top:24px}
+.d50 .txt>p.d50-nota{margin-top:12px;font-size:14px;color:var(--text3)}
+.d50-visual .browser img,.d50-visual .phone img{display:block;width:100%;height:auto}
+@media(max-width:900px){.d50>.wrap{grid-template-columns:minmax(0,1fr);gap:34px}}
+@media(max-width:420px){.d50-fatos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.d50-fatos li:first-child{grid-column:1 / -1}}
+/* meu objetivo (vendas/aplicar-objetivo.mjs) */
+.objv{background:var(--bg2)}
+.objv-topo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:52px;align-items:center}
+.objv-topo .objv-visual{order:-1}
+.objv h2{font-size:clamp(26px,3.4vw,38px)}
+.objv-topo .txt>p{margin-top:14px;color:var(--text2);font-size:17.5px}
+.objv-topo .txt>p.objv-ex{margin-top:20px;font-size:15.5px}
+.objv-topo .txt>p.objv-ex b{color:var(--text)}
+.objv-fatos{margin:12px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.objv-fatos li{border:1px solid var(--border);border-radius:14px;padding:12px;background:var(--surface,#fff)}
+.objv-fatos small{display:block;font-size:13.5px;line-height:1.3;color:var(--text2)}
+.objv-fatos b{display:block;margin-top:3px;font-size:19px;line-height:1.2;letter-spacing:-.01em;color:var(--text)}
+.objv-fatos li+li b{color:var(--green-ink)}
+.objv-topo .cta-row{margin-top:24px}
+.objv-visual .browser img,.objv-visual .phone img{display:block;width:100%;height:auto}
+.objv-nota{margin-top:18px;text-align:center;font-size:14px;color:var(--text3)}
+@media(max-width:900px){.objv-topo{grid-template-columns:minmax(0,1fr);gap:34px}.objv-topo .objv-visual{order:0}}
+@media(max-width:420px){.objv-fatos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.objv-fatos li:last-child{grid-column:1 / -1}}
+/* análise financeira (vendas/aplicar-analise.mjs) */
+.anl{background:var(--bg)}
+.anl-topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:52px;align-items:center}
+.anl h2{font-size:clamp(26px,3.4vw,38px)}
+.anl-topo .txt>p{margin-top:14px;color:var(--text2);font-size:17.5px}
+.anl-lista{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:11px}
+.anl-lista li{display:flex;gap:11px;align-items:flex-start}
+.anl-lista svg.i{flex:none;color:var(--green);margin-top:3px}
+.anl-planos{margin:22px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.anl-planos li{border:1px solid var(--border);border-radius:14px;padding:12px;background:var(--surface,#fff);font-size:14px;line-height:1.35;color:var(--text2)}
+.anl-planos b{display:block;margin-bottom:3px;font-size:15.5px;line-height:1.2;color:var(--green-ink)}
+.anl-topo .cta-row{margin-top:24px}
+.anl-topo .txt>p.anl-nota{margin-top:12px;font-size:14px;color:var(--text3)}
+.anl-visual .browser img,.anl-visual .phone img{display:block;width:100%;height:auto}
+@media(max-width:900px){.anl-topo{grid-template-columns:minmax(0,1fr);gap:34px}}
+@media(max-width:560px){.anl-planos{grid-template-columns:minmax(0,1fr);gap:8px}.anl-planos li{padding:9px 12px}.anl-planos b{display:inline;margin:0 6px 0 0;font-size:14.5px}}
+/* aparecer ao rolar (vendas/aplicar-analise.mjs): só com o script ligado (body.rv; a classe do <html> é do modo rola/sem-rola); sem ele, nada some */
+body.rv [data-rv]{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--rv-d,0s)}
+body.rv [data-rv].rv-on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){body.rv [data-rv]{opacity:1;transform:none;transition:none}}
+@media print{body.rv [data-rv]{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* ═════════ VISUAL ESCURO 2026-12 (vendas/aplicar-visual-escuro.mjs): preto com verde escuro, vidro, brilho e cédulas ═════════ */
+:root{
+  color-scheme:dark;
+  --bg:#04100b; --bg2:#061710; --bg3:#0a2219; --surface:#0b1e16; --surface2:#10291f;
+  --text:#eef8f3; --text2:#a8c1b4; --text3:#8aa497;
+  --border:rgba(167,255,214,.13); --border2:rgba(167,255,214,.24);
+  --green:#2ee59d; --green2:#5cf2b8; --green-ink:#62eeb2; --green-dim:rgba(46,229,157,.12); --green-line:rgba(46,229,157,.34);
+  --ouro:#e9cb7a; --red:#ff7b72;
+  --vidro:linear-gradient(180deg,rgba(214,255,236,.065),rgba(214,255,236,.018));
+  --shadow-sm:inset 0 1px 0 rgba(255,255,255,.05),0 12px 32px rgba(0,0,0,.34);
+  --shadow:inset 0 1px 0 rgba(255,255,255,.06),0 22px 54px rgba(0,0,0,.45);
+  --shadow-lg:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(167,255,214,.06);
+}
+html{background:#030c08}
+body{position:relative;background:linear-gradient(180deg,#030d09 0%,#052015 9%,#03110b 20%,#06241a 34%,#030e09 48%,#052016 62%,#03100b 76%,#06251a 90%,#030c08 100%)}
+::selection{background:rgba(46,229,157,.32);color:#fff}
+a{color:var(--green-ink)}
+h1,h2,h3{letter-spacing:-.028em}
+
+/* brilhos de fundo e linhas finas entre as seções */
+/* sem z-index nas seções: as janelas que abrem por cima (planos, instalar o app) precisam passar da borda de cada uma */
+main>section,section.alt,.objv,.anl,.d50{position:relative;background:transparent}
+main>section:not(.hero){overflow-x:clip} /* as telas inclinadas não alargam a página */
+main>section:not(.hero):not(.trust):not(.final){background:radial-gradient(ellipse 46% 40% at var(--bx,82%) var(--by,34%),rgba(22,160,104,.17),transparent 70%)}
+main>section:nth-of-type(odd){--bx:14%;--by:62%}
+main>section:not(.hero):not(.trust)::before{content:"";position:absolute;left:50%;top:0;width:min(920px,86%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(92,242,184,.38),transparent)}
+.hero>.wrap{position:relative;z-index:3}
+.final>.wrap{position:relative;z-index:1}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--green-ink);letter-spacing:.2em;font-size:12px}
+.kicker::before{content:"";width:26px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--green))}
+.txt>.kicker{display:flex}
+.sec-head .kicker::after{content:"";width:26px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--green),transparent)}
+.sec-head h2{font-size:clamp(29px,4.4vw,50px)}
+.objv h2,.anl h2,.d50 h2{font-size:clamp(29px,3.9vw,44px)}
+.spot h3{font-size:clamp(24px,3.3vw,36px)}
+.grad{background:linear-gradient(100deg,#8dffcf 0%,#2ee59d 42%,#b9e88f 72%,#e9cb7a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* botões */
+.btn{border-radius:999px;position:relative;isolation:isolate}
+/* o reflexo que passa é uma 2ª camada do próprio fundo: não sai do botão nem aumenta a largura do conteúdo */
+.btn-primary{color:#02150d;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.6) 50%,transparent 60%) 140% 0/260% 100% no-repeat,linear-gradient(135deg,#6bf5bd 0%,#2ee59d 45%,#17bd7c 100%);box-shadow:0 12px 34px rgba(46,229,157,.30),inset 0 1px 0 rgba(255,255,255,.5);animation:vb-brilho 4.6s ease-in-out infinite}
+.btn-primary:hover{color:#02150d;background-image:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.6) 50%,transparent 60%),linear-gradient(135deg,#8dffcf,#43eeaa 45%,#20cf8a);transform:translateY(-2px);box-shadow:0 18px 44px rgba(46,229,157,.42),inset 0 1px 0 rgba(255,255,255,.6)}
+@keyframes vb-brilho{0%,58%{background-position:140% 0,0 0}82%,100%{background-position:-40% 0,0 0}}
+.btn-ghost{background:rgba(214,255,236,.04);color:var(--text);border:1px solid var(--border2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:var(--green-dim);border-color:var(--green);color:var(--green-ink)}
+.skip{color:#02150d}
+.btn-app{border-color:var(--green-line);border-radius:999px}
+
+/* cabeçalho */
+.faixa-entrar{background:#062117;border-bottom-color:var(--border)}
+.top{background:rgba(3,13,9,.78);border-bottom:1px solid var(--border);-webkit-backdrop-filter:saturate(1.5) blur(16px);backdrop-filter:saturate(1.5) blur(16px)}
+.nav a:hover{color:var(--green-ink)}
+
+/* topo */
+.hero{background:transparent;padding:84px 0 64px}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(150,255,208,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(150,255,208,.07) 1px,transparent 1px);background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 75% 70% at 62% 38%,#000 0%,transparent 75%);mask-image:radial-gradient(ellipse 75% 70% at 62% 38%,#000 0%,transparent 75%)}
+.hero::after{content:"";position:absolute;z-index:0;pointer-events:none;right:-12%;top:-8%;width:62%;height:92%;background:radial-gradient(closest-side,rgba(23,189,124,.34),transparent);animation:vb-aurora 9s ease-in-out infinite alternate}
+@keyframes vb-aurora{from{transform:translate3d(0,0,0) scale(1);opacity:.75}to{transform:translate3d(-9%,7%,0) scale(1.12);opacity:1}}
+.hero h1{font-size:clamp(37px,5.5vw,66px);line-height:1.06;letter-spacing:-.042em}
+.lead{color:var(--text2)}
+.eyebrow{background:rgba(46,229,157,.09);border:1px solid var(--green-line);color:var(--green-ink)}
+.hero .eyebrow{letter-spacing:.02em}
+.hero .eyebrow svg.i{animation:vb-pisca 2.8s ease-in-out infinite}
+@keyframes vb-pisca{50%{opacity:.35;transform:scale(.86) rotate(18deg)}}
+.checks{margin-top:26px}
+.visual::before{inset:-4% -6% 2% 4%;background:radial-gradient(closest-side,rgba(46,229,157,.30),rgba(46,229,157,0))}
+.browser{background:var(--surface);border:1px solid var(--border2);border-radius:18px;box-shadow:var(--shadow-lg)}
+.browser-bar{background:linear-gradient(180deg,#143428,#0e271d);border-bottom-color:var(--border)}
+.browser-bar i{background:#2c5543}
+.browser-bar i:first-child{background:var(--green)}
+.phone{background:#0b1e16;border-color:#13271f;box-shadow:var(--shadow-lg),0 0 0 1px rgba(167,255,214,.22)}
+@media(min-width:901px){
+  .hero .visual{perspective:1700px}
+  .hero .browser{transform:rotateY(-14deg) rotateX(6deg) rotate(.4deg);transform-origin:60% 50%;animation:vb-flutua 8s ease-in-out infinite alternate}
+  .hero .phone{animation:vb-flutua2 6s ease-in-out infinite alternate}
+  .objv-visual .browser,.d50-visual .browser{transform:perspective(1600px) rotateY(8deg) rotateX(3deg);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .anl-visual .browser{transform:perspective(1600px) rotateY(-8deg) rotateX(3deg);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .objv-visual:hover .browser,.d50-visual:hover .browser,.anl-visual:hover .browser{transform:none}
+}
+@keyframes vb-flutua{from{transform:rotateY(-14deg) rotateX(6deg) rotate(.4deg) translateY(0)}to{transform:rotateY(-9deg) rotateX(3deg) rotate(-.2deg) translateY(-14px)}}
+@keyframes vb-flutua2{from{transform:translateY(8px)}to{transform:translateY(-16px)}}
+.vb-chip{position:absolute;z-index:4;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:999px;border:1px solid var(--border2);background:rgba(7,30,21,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 18px 40px rgba(0,0,0,.45);font-size:13.5px;font-weight:700;line-height:1.2;color:var(--text);white-space:nowrap;animation:vb-flutua2 5.5s ease-in-out infinite alternate}
+.vb-chip i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#6bf5bd,#17bd7c);color:#02150d}
+.vb-chip i svg.i{width:16px;height:16px;stroke-width:2.6}
+.vb-c1{left:-4%;top:-7%}
+.vb-c2{right:-3%;top:20%;animation-delay:-2s}
+.vb-c3{left:3%;bottom:-1%;animation-delay:-3.6s}
+@media(max-width:900px){.vb-c1{left:0;top:-14px}.vb-c2{right:0;top:auto;bottom:34%}.vb-c3{display:none}}
+@media(max-width:560px){.hero{padding:44px 0 38px}.vb-chip{display:none}}
+
+/* faixa de confiança */
+.trust{background:linear-gradient(90deg,rgba(46,229,157,.04),rgba(46,229,157,.10),rgba(46,229,157,.04));border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.trust svg.i{color:var(--green);filter:drop-shadow(0 0 8px rgba(46,229,157,.55))}
+
+/* cartões de vidro, com a luz que segue o ponteiro */
+.card,.step,.plan,.incl,.plan-gratis,details{background:var(--vidro);border:1px solid var(--border);box-shadow:var(--shadow-sm);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.card,.step,.incl,.plan-gratis,.plan{--mx:50%;--my:-40%}
+.card,.step,.incl,.plan-gratis{position:relative;overflow:hidden}
+.step{overflow:visible}
+.card::after,.step::after,.incl::after,.plan-gratis::after,.plan::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(340px circle at var(--mx) var(--my),rgba(92,242,184,.16),transparent 62%);opacity:0;transition:opacity .35s}
+.card:hover::after,.step:hover::after,.incl:hover::after,.plan-gratis:hover::after,.plan:hover::after{opacity:1}
+.card,.step{transition:border-color .3s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.card:hover,.step:hover{border-color:var(--green-line);transform:translateY(-6px)}
+.ico{background:linear-gradient(145deg,rgba(46,229,157,.26),rgba(46,229,157,.05));border:1px solid var(--green-line);color:var(--green-ink);box-shadow:0 0 26px rgba(46,229,157,.18)}
+
+/* destaques */
+.shot{background:var(--surface);border:1px solid var(--border2);box-shadow:var(--shadow-lg),0 0 70px rgba(46,229,157,.14)}
+.spot .media{position:relative}
+.d50-fatos li,.objv-fatos li,.anl-planos li{background:var(--vidro);border-color:var(--border)}
+.tag{background:rgba(233,203,122,.16);color:#f3da92}
+.tag.tag-verde{background:var(--green-dim);color:var(--green-ink)}
+.wpp-app{background:#0d241b;border-color:var(--border2)}
+.cel,.wpp-cel{border-color:#17291f;box-shadow:var(--shadow-lg),0 0 70px rgba(46,229,157,.16),0 0 0 1px rgba(167,255,214,.2)}
+
+/* passos ligados por uma linha */
+@media(min-width:821px){
+  .steps{position:relative}
+  .steps::before{content:"";position:absolute;left:6%;right:6%;top:1px;height:2px;background:linear-gradient(90deg,transparent,var(--green),var(--ouro),var(--green),transparent);opacity:.55}
+}
+.step::before{z-index:1;color:#02150d;background:linear-gradient(135deg,#8dffcf,#17bd7c);box-shadow:0 0 0 6px rgba(46,229,157,.12),0 10px 24px rgba(46,229,157,.35)}
+
+/* planos */
+.preco{background:linear-gradient(180deg,#ffffff 20%,#9ff5cd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.preco .per{color:var(--text2);-webkit-text-fill-color:var(--text2)}
+.plan.feat{border:2px solid transparent;background:linear-gradient(180deg,#0f3023,#0a1f17) padding-box,conic-gradient(from var(--vb-ang,140deg),#2ee59d,rgba(46,229,157,.18) 25%,#e9cb7a 50%,rgba(46,229,157,.18) 75%,#2ee59d) border-box;box-shadow:0 28px 70px rgba(0,0,0,.5),0 0 60px rgba(46,229,157,.22);animation:vb-gira 7s linear infinite}
+@property --vb-ang{syntax:'<angle>';inherits:false;initial-value:140deg}
+@keyframes vb-gira{to{--vb-ang:500deg}}
+.badge{color:#02150d;background:linear-gradient(135deg,#8dffcf,#2ee59d 55%,#e9cb7a);box-shadow:0 8px 22px rgba(46,229,157,.38)}
+.eco{color:var(--green-ink);background:var(--green-dim)}
+
+/* perguntas */
+details[open]{border-color:var(--green-line);box-shadow:var(--shadow-sm),0 0 40px rgba(46,229,157,.10)}
+
+/* janelas que abrem por cima */
+.planos-rapidos,.instalar-app{background:#0b2118;border-color:var(--green-line);color:var(--text)}
+.planos-rapidos li.feat{background:rgba(46,229,157,.09)}
+.pr-fechar,.ia-fechar{background:rgba(214,255,236,.08);color:var(--text)}
+.ia-link{background:#06160f;color:var(--text)}
+
+/* chamada final e rodapé */
+main>section.final{overflow:hidden;background:radial-gradient(ellipse 62% 78% at 50% 108%,rgba(46,229,157,.34),transparent 70%);border-top:0;padding:110px 0}
+.final h2{font-size:clamp(31px,5vw,58px)}
+.foot{background:#020a06;border-top:1px solid var(--border)}
+
+/* seções que aparecem ao rolar: mais marcadas */
+body.rv [data-rv]{opacity:0;transform:translateY(46px) scale(.965);filter:blur(7px);transition:opacity .8s ease,transform .95s cubic-bezier(.16,.8,.24,1),filter .8s ease}
+body.rv [data-rv].rv-on{opacity:1;transform:none;filter:none}
+
+/* cédulas (vendas/visual/cedulas.js): a que acompanha a rolagem e as que caem no topo e no fim */
+.vb-camada{position:absolute;left:0;top:0;right:0;height:100%;overflow:hidden;pointer-events:none;z-index:20}
+.vb-camada canvas{position:absolute;left:0;top:0;will-change:transform,opacity}
+.vb-sent{position:absolute;left:0;width:1px;opacity:0}
+.vb-chuva{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.vb-chuva i{position:absolute;top:0;left:var(--x);width:var(--w);aspect-ratio:2.057;backface-visibility:visible;background:var(--vb-nota) center/contain no-repeat;opacity:var(--o);filter:blur(var(--d));animation:vb-cai var(--t) linear infinite;animation-delay:var(--a);transform:translateY(-140px)}
+.vb-chuva.vb-parada i{animation-play-state:paused}
+@keyframes vb-cai{
+  0%{top:-12%;transform:translateX(0) rotate(var(--r)) rotateY(0)}
+  25%{transform:translateX(38px) rotate(calc(var(--r) + 28deg)) rotateY(110deg)}
+  50%{transform:translateX(-14px) rotate(calc(var(--r) - 8deg)) rotateY(190deg)}
+  75%{transform:translateX(-42px) rotate(calc(var(--r) - 30deg)) rotateY(285deg)}
+  100%{top:108%;transform:translateX(0) rotate(var(--r)) rotateY(360deg)}
+}
+
+@media(max-width:560px){
+  main>section:not(.hero):not(.trust):not(.final){background:radial-gradient(ellipse 90% 26% at var(--bx,82%) var(--by,30%),rgba(22,160,104,.18),transparent 70%)}
+  main>section.final{padding:64px 0}
+  .card,.step,.plan,.incl,.plan-gratis,details{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .btn-primary,.hero::after,.hero .browser,.hero .phone,.hero .eyebrow svg.i,.vb-chip,.plan.feat{animation:none!important}
+  .vb-camada,.vb-chuva{display:none}
+  body.rv [data-rv]{opacity:1;transform:none;filter:none;transition:none}
+}
+@media print{.vb-camada,.vb-chuva{display:none}body.rv [data-rv]{filter:none!important}}
+/* declare você mesmo / imposto de renda (vendas/aplicar-declare-ir.mjs) */
+.dir{background:var(--bg)}
+.dir-topo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:52px;align-items:center}
+.dir-topo .dir-visual{order:-1}
+.dir h2{font-size:clamp(26px,3.4vw,38px)}
+.dir-topo .txt>p{margin-top:14px;color:var(--text2);font-size:17.5px}
+.dir-lista{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:11px}
+.dir-lista li{display:flex;gap:11px;align-items:flex-start}
+.dir-lista svg.i{flex:none;color:var(--green);margin-top:3px}
+.dir-planos{margin:22px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dir-planos li{border:1px solid var(--border);border-radius:14px;padding:12px;background:var(--vidro,var(--surface,#fff));font-size:14px;line-height:1.35;color:var(--text2)}
+.dir-planos b{display:block;margin-bottom:3px;font-size:15.5px;line-height:1.2;color:var(--green-ink)}
+.dir-topo .cta-row{margin-top:24px}
+.dir-topo .txt>p.dir-nota{margin-top:12px;font-size:14px;color:var(--text3)}
+.dir-visual .browser img,.dir-visual .phone img{display:block;width:100%;height:auto}
+@media(min-width:901px){.dir-visual .browser{transform:perspective(1600px) rotateY(8deg) rotateX(3deg);transition:transform .8s cubic-bezier(.2,.7,.2,1)}.dir-visual:hover .browser{transform:none}}
+@media(max-width:900px){.dir-topo{grid-template-columns:minmax(0,1fr);gap:34px}.dir-topo .dir-visual{order:0}}
+@media(max-width:560px){.dir-planos{grid-template-columns:minmax(0,1fr);gap:8px}.dir-planos li{padding:9px 12px}.dir-planos b{display:inline;margin:0 6px 0 0;font-size:14.5px}}
+</style>
+
+<!-- medicao (vendas/aplicar-pagina-rapida.mjs): Google Analytics + Google Ads + Pixel da Meta; os arquivos chegam sem travar a página -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5Z8EXTHWJP"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-5Z8EXTHWJP');
+gtag('config', 'AW-18515324069');
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '4142417609388326');
+fbq('track', 'PageView');
+</script>
+<!-- /medicao -->
+<!--idiomas--><style>
+.idm{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
+.idm a{display:inline-block;min-width:30px;padding:5px 6px;border-radius:8px;text-align:center;font-size:12.5px;font-weight:700;letter-spacing:.02em;text-decoration:none;color:var(--text2)}
+.idm a:hover{text-decoration:underline}
+.idm a[aria-current]{background:var(--green-dim);color:var(--text)}
+.faixa-entrar .wrap .idm{margin-right:auto;order:-1}
+.faixa-entrar .btn{white-space:nowrap}
+.faixa-entrar .wrap{gap:8px}
+.foot .idm{gap:14px}
+.foot .idm a{min-width:0;padding:4px 0;font-size:14px}
+.foot .idm a[aria-current]{background:none;text-decoration:underline}
+@media(max-width:520px){.top-acoes .idm{display:none}}
+</style><!--/idiomas-->
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir al contenido</a>
+
+<!-- ícones (desenhos simples, usados com <use>) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v2.5"/><rect x="3.5" y="7.5" width="17" height="12" rx="3"/><circle cx="16.5" cy="13.5" r="1.2"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"/><path d="M9 8.5h6M9 12h6"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9.5L12 4l9 5.5"/><path d="M5.5 10.5v7M10 10.5v7M14 10.5v7M18.5 10.5v7"/><path d="M3 20h18"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 18v.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V18"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.5L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.5L20 15.5"/><path d="M20 20v-4.5h-4.5"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 6 6v1"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11.5" rx="2"/><path d="M12 9v11.5M3.5 13h17"/><path d="M12 9c-1.5-4-6-4.5-5.5-1.5C6.8 9 9 9 12 9zM12 9c1.5-4 6-4.5 5.5-1.5C17.2 9 15 9 12 9z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.7.7 0 0 0 1.07.6l10.9-6.8a.7.7 0 0 0 0-1.2L9.07 4.6A.7.7 0 0 0 8 5.2z"/></symbol>
+  </defs>
+</svg>
+
+
+<aside class="faixa-entrar" aria-label="Acceso para suscriptores">
+  <div class="wrap"><!--idiomas--><span class="idm" role="group" aria-label="Idioma"><a href="../?lang=pt" lang="pt" hreflang="pt" data-idioma="pt" aria-label="Português">PT</a><a href="../en/" lang="en" hreflang="en" data-idioma="en" aria-label="English">EN</a><a href="../es/" lang="es" hreflang="es" data-idioma="es" aria-current="true" aria-label="Español">ES</a></span><!--/idiomas--><span>¿Ya eres suscriptor?</span><a class="btn btn-ghost btn-xs" href="https://www.importmoney.com/import-finances?lang=es" aria-label="Entrar en la plataforma Import Finances">Entrar</a></div>
+</aside>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,1 28,8 28,24 16,31 4,24 4,8" fill="#041e13" stroke="#2ec98e" stroke-width="2"/><polygon points="16,6 11,12 14,12 14,18.5 18,18.5 18,12 21,12" fill="#fff"/><polygon points="16,26 21,20 18,20 18,13.5 14,13.5 14,20 11,20" fill="#2ec98e"/></svg>
+      <span>Import <b>Finances</b><small>Control financiero</small></span>
+    </div>
+    <div class="top-dir">
+      <nav class="nav" aria-label="Secciones de la página" data-so-rola>
+        <a href="#recursos">Funciones</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#planos">Planes</a>
+        <a href="#duvidas">Dudas</a>
+      </nav>
+      <div class="top-acoes">
+<!--idiomas--><span class="idm" role="group" aria-label="Idioma"><a href="../?lang=pt" lang="pt" hreflang="pt" data-idioma="pt" aria-label="Português">PT</a><a href="../en/" lang="en" hreflang="en" data-idioma="en" aria-label="English">EN</a><a href="../es/" lang="es" hreflang="es" data-idioma="es" aria-current="true" aria-label="Español">ES</a></span><!--/idiomas-->
+        <a class="btn btn-ghost btn-sm top-entrar" href="https://www.importmoney.com/import-finances?lang=es" aria-label="Entrar en la plataforma Import Finances">Entrar</a>
+        <a class="btn btn-primary btn-sm" href="#planos" data-planos data-so-rola>Ver planes</a>
+        <a class="btn btn-primary btn-sm" data-so-sem-rola href="https://www.wixapis.com/ecom/v1/checkout-templates/c80ce85c-e315-4cd8-a98b-fd6424cfa94e/create-and-redirect-to-checkout?siteId=2bd5f8fe-88bc-4a4d-b1cc-b03c5f2d9f4a" data-cta="assinar-anual">Suscribirme<span class="sr-only">  al Plan Anual</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- ════════ TOPO ════════ -->
+<section class="hero" id="topo" aria-labelledby="t-hero">
+  <div class="wrap">
+    <div class="hero-txt">
+      <span class="eyebrow"><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg>Control de finanzas personales</span>
+      <h1 id="t-hero">Del extracto a tu meta: tus finanzas <span class="grad">en un solo&nbsp;panel.</span></h1>
+      <p class="lead">Control financiero completo: importa extractos con categorías sugeridas automáticamente, sigue tus cuentas por pagar y por cobrar y mira cuándo alcanzarás tus metas de ahorro.</p>
+      <div class="cta-wrap">
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://www.importmoney.com/import-finances?lang=es" data-cta="gratis">Empezar gratis<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <button type="button" class="btn btn-ghost" data-planos>Ver planes y precios</button>
+        </div>
+        <!-- instalar-app:topo -->
+        <div class="cta-app ia-ancora">
+          <a class="btn-app" href="https://www.importmoney.com/import-finances?lang=es" data-cta="instalar"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="ia-rot">Instalar la app gratis</span></a>
+          <small>crea tu cuenta gratis e instálala desde el menú Más de la app</small>
+        </div>
+        <!-- /instalar-app:topo -->
+        <div class="planos-rapidos" id="planos-rapidos" role="group" aria-label="Planes y precios" hidden>
+          <button type="button" class="pr-fechar" aria-label="Cerrar los planes"><span aria-hidden="true">×</span></button>
+          <p class="pr-tit">Planes y precios<span>Plan Gratis sin fecha límite. En los de pago: todo incluido y sin renovación automática. Precios en reales brasileños (BRL).</span></p>
+          <ul>
+            <li>
+              <span class="pr-nome">Plan Gratis<small>hasta que lo canceles</small></span>
+              <span class="pr-preco">R$ 0</span>
+              <a class="btn btn-ghost btn-sm" aria-label="Crear una cuenta gratis en el Plan Gratis" href="https://www.importmoney.com/import-finances?lang=es" data-cta="gratis">Empezar</a>
+            </li>
+            <li>
+              <span class="pr-nome">Plan Mensual<small>1 mes de acceso</small></span>
+              <span class="pr-preco">R$ 24,90<small>/mes</small></span>
+              <a class="btn btn-ghost btn-sm" aria-label="Suscribirme al Plan Mensual" href="https://www.wixapis.com/ecom/v1/checkout-templates/ad10a9c8-edd7-438f-aa3e-de7e6f4f5f8e/create-and-redirect-to-checkout?siteId=2bd5f8fe-88bc-4a4d-b1cc-b03c5f2d9f4a" data-cta="assinar-mensal">Suscribirme</a>
+            </li>
+            <li class="feat">
+              <span class="pr-nome">Plan Anual<small>12 meses</small></span>
+              <span class="pr-preco">R$ 14,90<small>/mes</small></span>
+              <a class="btn btn-primary btn-sm" aria-label="Suscribirme al Plan Anual" href="https://www.wixapis.com/ecom/v1/checkout-templates/c80ce85c-e315-4cd8-a98b-fd6424cfa94e/create-and-redirect-to-checkout?siteId=2bd5f8fe-88bc-4a4d-b1cc-b03c5f2d9f4a" data-cta="assinar-anual">Suscribirme</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <p class="cta-note">Plan Gratis sin fecha límite y sin pedir forma de pago. El Plan Anual cuesta R$ 14,90 (reales brasileños) al mes.</p>
+      <ul class="checks">
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Sin hojas de cálculo: funciona en el navegador</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Funciona en el celular y en la computadora</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Revisas todo antes de guardar</li>
+      </ul>
+    </div>
+    <div class="visual">
+      <span class="vb-chip vb-c1" aria-hidden="true"><i><svg class="i"><use href="#i-check"/></svg></i>Extracto importado</span>
+      <span class="vb-chip vb-c2" aria-hidden="true"><i><svg class="i"><use href="#i-calendar"/></svg></i>Vencimientos del mes</span>
+      <span class="vb-chip vb-c3" aria-hidden="true"><i><svg class="i"><use href="#i-trend"/></svg></i>Meta en camino</span>
+      <div class="browser">
+        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="painel.webp" width="1280" height="900" alt="Panel de Import Finances con el saldo del mes, ingresos, gastos y el gráfico de tres objetivos; en el menú, Mi objetivo y Análisis Financiero">
+      </div>
+      <div class="phone">
+        <img src="celular.webp" width="488" height="1055" alt="Panel de Import Finances en el celular">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust" aria-label="En resumen">
+  <div class="wrap">
+    <ul>
+      <li><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg>Importa extractos CSV y OFX</li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg>Recordatorio de cuentas en tu celular</li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Usa tu moneda: dólar, euro, libra, peso y más</li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>Datos guardados en tu cuenta Import Money</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ════════ POR QUE ════════ -->
+<section id="porque" aria-labelledby="t-porque">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Por qué usarlo</span>
+      <h2 id="t-porque">Basta de hojas de cálculo, extractos dispersos y cuentas olvidadas</h2>
+      <p>Import Finances reúne lo importante en un solo lugar y hace el trabajo repetitivo por ti.</p>
+    </div>
+    <div class="grid3">
+      <article class="card">
+        <div class="ico"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg></div>
+        <h3>¿Extractos dispersos?</h3>
+        <p>Importa archivos CSV u OFX y todo llega al mismo panel, con la categoría de cada movimiento ya sugerida.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg></div>
+        <h3>¿Miedo de olvidar un vencimiento?</h3>
+        <p>Mira lo que vence en el mes, con el total por pagar, por cobrar y el saldo previsto — y recibe en el celular el aviso de las cuentas del día.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg></div>
+        <h3>¿Ahorras sin un plan?</h3>
+        <p>Fija una meta y cuánto ahorras al mes, y mira en qué mes la alcanzarás.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- meu-objetivo -->
+<!-- ════════ MEU OBJETIVO ════════ -->
+<section class="objv" id="objetivo" aria-labelledby="t-objetivo">
+  <div class="wrap objv-topo">
+    <div class="txt">
+      <span class="kicker">Mi objetivo <span class="tag">Nuevo</span></span>
+      <h2 id="t-objetivo">Casa, auto o viaje: sabe cuándo lo lograrás</h2>
+      <p>Di cuánto necesitas y cuánto quieres ahorrar al mes. Import Finances muestra el mes en que alcanzarás tu objetivo — y lo actualiza a medida que ahorras.</p>
+      <p class="objv-ex"><b>En el ejemplo de la pantalla:</b> un enganche de $80,000 para la casa, con $19,800 ya ahorrados y $1,200 al mes.</p>
+      <ul class="objv-fatos">
+        <li><small>Ahorro mensual</small><b>$1,200</b></li>
+        <li><small>Ya ahorrado</small><b>24%</b></li>
+        <li><small>Lo logras en</small><b>mar/2031</b></li>
+      </ul>
+      <div class="cta-row"><a class="btn btn-primary" href="https://www.importmoney.com/import-finances?entrar=signup&amp;lang=es" data-cta="objetivo">Crear mi objetivo gratis<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </div>
+    <div class="visual objv-visual">
+      <div class="browser">
+        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="objetivo.webp" width="1280" height="900" alt="Pestaña Mi objetivo de Import Finances: enganche de la casa 24% completado, $19,800 de $80,000, con el apartado vinculado y el mes previsto, marzo de 2031 — ejemplo" loading="lazy" decoding="async">
+      </div>
+      <div class="phone">
+        <img src="objetivo-celular.webp" width="488" height="1055" alt="La pestaña Mi objetivo en el celular, con el gráfico de avance y el monto mensual (ejemplo)" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="objv-nota">La fecha es una estimación según lo que ahorras cada mes. Tu dinero se queda donde tú decidas guardarlo. No es una recomendación de inversión.</p>
+  </div>
+</section>
+<!-- /meu-objetivo -->
+
+<!-- analise-financeira -->
+<!-- ════════ ANÁLISE FINANCEIRA ════════ -->
+<section class="anl" id="analise" aria-labelledby="t-analise">
+  <div class="wrap anl-topo">
+    <div class="txt">
+      <span class="kicker">Análisis Financiero <span class="tag">Nuevo</span></span>
+      <h2 id="t-analise">Descubre a dónde va tu dinero y dónde puedes mejorar</h2>
+      <p>Elige 1, 3, 6 o 12 meses y recibe un informe completo de lo que entró y salió. La inteligencia artificial escribe el diagnóstico y muestra dónde puedes gastar menos.</p>
+      <ul class="anl-lista">
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Ingresos y gastos por categoría, con el promedio mensual</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Necesidades × lo no esencial, con su peso en tus ingresos</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Dónde gastar menos y cuánto antes alcanzas tus metas</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Redactado con IA (Claude, de Anthropic), en la app o en PDF</span></li>
+      </ul>
+      <ul class="anl-planos" aria-label="Análisis Financiero en cada plan">
+        <li><b>Plan Anual</b>1 análisis de cada período al mes</li>
+        <li><b>Plan Mensual</b>1 análisis de 1 mes al mes</li>
+        <li><b>Suelto</b>En cualquier plan, de R$&nbsp;57 (1 mes) a R$&nbsp;107 (12 meses)</li>
+      </ul>
+      <div class="cta-row"><a class="btn btn-primary" href="https://www.importmoney.com/import-finances?aba=analise&amp;entrar=signup&amp;lang=es" data-cta="analise">Ver un ejemplo gratis<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      <p class="anl-nota">Registra todos los ingresos y gastos de los meses elegidos. Es educación financiera, no una recomendación de inversión.</p>
+    </div>
+    <div class="visual anl-visual">
+      <div class="browser">
+        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="analise.webp" width="1280" height="900" alt="Informe del Análisis Financiero en Import Finances: análisis de 3 meses con ingresos, gastos, lo que sobró y se ahorró, el diagnóstico, lo que va bien, los puntos de atención y la barra de necesidades, no esenciales y ahorro (ejemplo con números ficticios)" loading="lazy" decoding="async">
+      </div>
+      <div class="phone">
+        <img src="analise-celular.webp" width="488" height="1055" alt="Sugerencias del Análisis Financiero en el celular, con cuánto ahorra cada una al mes: menos comida a domicilio y restaurantes, la regla de las 48 horas para compras y solo la ropa que falta (ejemplo)" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /analise-financeira -->
+
+<!-- ════════ DESTAQUES ════════ -->
+<section class="alt" id="recursos" aria-labelledby="t-recursos">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:20px">
+      <span class="kicker">La plataforma por dentro</span>
+      <h2 id="t-recursos">Lo que encuentras al entrar</h2>
+    </div>
+  </div>
+
+  <div class="spot">
+    <div class="wrap">
+      <div class="txt">
+        <span class="kicker">Cuentas por pagar y por cobrar</span>
+        <h3>Sabe qué vence — y cuánto va a entrar y salir</h3>
+        <p>El panel muestra, mes a mes, todo lo que vence — desde lo atrasado hasta lo que está por llegar. Abajo, los totales: lo que tienes por pagar, por cobrar y el saldo previsto. Y la tarjeta del saldo bancario muestra cuánto queda después de pagar los vencimientos del mes.</p>
+        <ul>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Un toque en “Pagado” o “Cobrado” actualiza el panel al instante</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Alquiler, sueldo y cuotas se repiten solos, mes a mes</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Cobrado, por cobrar, pagado, por pagar y saldo del mes de un vistazo</li>
+        </ul>
+      </div>
+      <div class="media narrow">
+        <div class="shot"><img src="vencimentos.webp" width="609" height="906" alt="Tarjeta Próximos vencimientos con la lista del mes y, abajo, el total por pagar, por cobrar y el saldo previsto" decoding="async"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- lembrete-celular -->
+  <div class="spot rev" id="lembrete">
+    <div class="wrap">
+      <div class="txt">
+        <span class="kicker">Recordatorio en el celular</span>
+        <h3>¿Una cuenta vence hoy? Te llega un aviso</h3>
+        <p>Activa el recordatorio y, cada día a las 8:00 hora de Brasilia (UTC−3), si hay cuentas que vencen ese día, llega la notificación “Tienes 2 cuentas por pagar hoy” — incluso con la app cerrada. Y el ícono de la app muestra cuántas son, como los mensajes sin leer.</p>
+        <ul>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Funciona con la app instalada en Android y iPhone, y en la computadora</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>El aviso solo dice cuántas son: sin nombres ni montos en la pantalla bloqueada</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Se activa con un toque en Ajustes; la app instalada lo pregunta la primera vez</li>
+        </ul>
+      </div>
+      <div class="media lembrete-media">
+        <div class="cel" role="img" aria-label="Pantalla bloqueada del celular con la notificación de Import Finances: Cuentas por pagar hoy — Tienes 2 cuentas por pagar hoy; abajo, el ícono de la app con el número 2">
+          <div class="cel-hora" aria-hidden="true"><small>Hoy</small><b>8:00</b></div>
+          <div class="cel-notif" aria-hidden="true">
+            <span class="ico ico-logo"></span>
+            <div><p class="topo"><span>Import Finances</span><span>ahora</span></p><p class="tit">Cuentas por pagar hoy</p><p class="sub">Tienes 2 cuentas por pagar hoy</p></div>
+          </div>
+          <div class="cel-app" aria-hidden="true"><span class="ico ico-logo"><span class="num">2</span></span>Import Finances</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- /lembrete-celular -->
+
+  <div class="spot">
+    <div class="wrap">
+      <div class="txt">
+        <span class="kicker">Extractos</span>
+        <h3>Importa, revisa y guarda — sin escribir nada</h3>
+        <p>Sube el extracto del banco o de la tarjeta en CSV u OFX. La plataforma sugiere la categoría de cada movimiento, señala lo que ya está registrado y lo concilia con lo que tenías previsto. Revisas todo antes de guardar.</p>
+        <ul>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Las categorías que corriges se aprenden para las próximas importaciones</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Los duplicados se señalan y las líneas de saldo quedan fuera</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>¿Cambiaste de idea? Deshaz la importación completa</li>
+        </ul>
+      </div>
+      <div class="media imp">
+        <div class="shot">
+          <picture>
+            <source media="(max-width:700px)" srcset="importar-celular.webp" width="488" height="1055">
+            <img src="importar.webp" width="1280" height="900" alt="Pantalla de revisión al importar un extracto, con la categoría sugerida para cada movimiento" decoding="async">
+          </picture>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="spot rev">
+    <div class="wrap">
+      <div class="txt">
+        <span class="kicker">Cuentas y apartados</span>
+        <h3>Dale un propósito a cada parte de tu dinero</h3>
+        <p>Registra tus cuentas y divide cada una en apartados — fondo de emergencia, viaje, auto nuevo. Vincula un apartado a un objetivo y su saldo cuenta para él automáticamente.</p>
+        <ul>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>El saldo de todas tus cuentas en un solo lugar</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Cada objetivo muestra cuánto falta</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Mueve dinero entre apartados sin cambiar el total</li>
+        </ul>
+      </div>
+      <div class="media narrow">
+        <div class="shot"><img src="caixinhas.webp" width="609" height="716" alt="Cuenta dividida en apartados; tres de ellos muestran para qué objetivo son" decoding="async"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ E MAIS ════════ -->
+<section id="mais" aria-labelledby="t-mais">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Y hay más</span>
+      <h2 id="t-mais">Más que un extracto ordenado</h2>
+    </div>
+    <div class="grid4">
+      <article class="card">
+        <div class="ico"><svg class="i" aria-hidden="true"><use href="#i-wallet"/></svg></div>
+        <h3>Panel del mes</h3>
+        <p>Cobrado, por cobrar, pagado, por pagar y saldo, con la previsión hasta fin de mes y los gastos por categoría.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg class="i" aria-hidden="true"><use href="#i-receipt"/></svg></div>
+        <h3>Gastos e ingresos</h3>
+        <p>Gastos fijos y variables, ingresos y pagos a plazos, con categorías que puedes crear y personalizar.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></div>
+        <h3>Finanzas en pareja</h3>
+        <p>En los planes de pago, invita a 1 persona más por correo: ambos ven y editan las mismas finanzas.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg class="i" aria-hidden="true"><use href="#i-bank"/></svg></div>
+        <h3>En tu moneda</h3>
+        <p>Elige dólar, euro, libra, peso y otras monedas. Montos y fechas aparecen en el formato de tu idioma.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ COMO FUNCIONA ════════ -->
+<section class="alt" id="como-funciona" aria-labelledby="t-como">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Cómo funciona</span>
+      <h2 id="t-como">Empieza en tres pasos</h2>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <h3>Elige y entra</h3>
+        <p>Empieza con el Plan Gratis o suscríbete a uno de pago, y entra con tu cuenta de Import Money.</p>
+      </article>
+      <article class="step">
+        <h3>Importa tu extracto</h3>
+        <p>Sube el extracto del banco o de la tarjeta en CSV u OFX, o registra los movimientos a mano.</p>
+      </article>
+      <article class="step">
+        <h3>Revisa y haz seguimiento</h3>
+        <p>Revisa las categorías sugeridas, guarda y sigue vencimientos, saldos y objetivos en el panel.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ PLANOS ════════ -->
+<section id="planos" aria-labelledby="t-planos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Planes</span>
+      <h2 id="t-planos">Elige tu plan</h2>
+      <p>Empieza con el Plan Gratis, sin fecha límite. Los planes de pago incluyen todo, también compartir con 1 persona más. Los precios están en reales brasileños (BRL).</p>
+    </div>
+
+    <article class="plan-gratis" aria-labelledby="t-gratis">
+      <div class="pg-cab">
+        <span class="tag tag-verde">Sin fecha límite</span>
+        <h3 id="t-gratis">Plan Gratis</h3>
+        <div class="preco"><span class="rs">R$</span>0</div>
+        <p class="dur">Sin cobro: vale hasta que lo canceles</p>
+      </div>
+      <ul>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Hasta 2 cuentas bancarias</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>2 importaciones de extractos por mes</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>1 objetivo en Mi objetivo</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Movimientos manuales, panel, vencimientos, categorías y copia de seguridad sin límite</li>
+        <li class="pg-nao"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg><span>Sin compartir con otra persona</span></li>
+      </ul>
+      <!-- instalar-app:gratis --><div class="pg-acoes ia-ancora">
+        <a class="btn btn-ghost" aria-label="Crear una cuenta gratis en el Plan Gratis" href="https://www.importmoney.com/import-finances?lang=es" data-cta="gratis">Empezar gratis</a>
+        <a class="btn-app btn-app-larga" href="https://www.importmoney.com/import-finances?lang=es" data-cta="instalar"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="ia-rot">Instalar la app</span></a>
+      </div><!-- /instalar-app:gratis -->
+    </article>
+
+    <div class="plans">
+      <article class="plan">
+        <h3>Plan Mensual</h3>
+        <p class="dur">1 mes de acceso, en un solo pago</p>
+        <div class="preco"><span class="rs">R$</span>24,90<span class="per">/mes</span></div>
+        <ul>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Todo incluido, también compartir con 1 persona más</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>No se renueva solo: suscríbete de nuevo cuando quieras</li>
+        </ul>
+        <a class="btn btn-ghost btn-block" aria-label="Suscribirme al Plan Mensual" href="https://www.wixapis.com/ecom/v1/checkout-templates/ad10a9c8-edd7-438f-aa3e-de7e6f4f5f8e/create-and-redirect-to-checkout?siteId=2bd5f8fe-88bc-4a4d-b1cc-b03c5f2d9f4a" data-cta="assinar-mensal">Suscribirme al Plan Mensual</a>
+      </article>
+
+      <article class="plan feat">
+        <span class="badge">Precio mensual más bajo</span>
+        <h3>Plan Anual</h3>
+        <p class="dur">12 meses de acceso, con cobro mensual</p>
+        <div class="preco"><span class="rs">R$</span>14,90<span class="per">/mes</span></div>
+        <p class="eco">Cerca de 40% menos al mes que el mensual</p>
+        <ul>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Todo incluido, también compartir con 1 persona más</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Cancela cuando quieras, sin multa</li>
+        </ul>
+        <a class="btn btn-primary btn-block" aria-label="Suscribirme al Plan Anual" href="https://www.wixapis.com/ecom/v1/checkout-templates/c80ce85c-e315-4cd8-a98b-fd6424cfa94e/create-and-redirect-to-checkout?siteId=2bd5f8fe-88bc-4a4d-b1cc-b03c5f2d9f4a" data-cta="assinar-anual">Suscribirme al Plan Anual<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+
+    <div class="incl">
+      <h3>Todos los planes de pago incluyen</h3>
+      <ul>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Panel del mes: cobrado, por cobrar, pagado, por pagar y saldo</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Próximos vencimientos con el total por pagar y por cobrar</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Gastos fijos y variables, ingresos y pagos a plazos</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Movimientos recurrentes y a plazos generados automáticamente</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Varios apartados en la misma cuenta</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Mi objetivo: hasta 10 objetivos, con el mes en que lograrás cada uno</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Apartados vinculados al objetivo, con el saldo actualizado solo</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Importación de extractos en CSV y OFX</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Cuentas bancarias e importaciones de archivos sin límite</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Finanzas compartidas con 1 persona más, que ve y edita los mismos datos</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ CONFIANÇA ════════ -->
+<section class="alt" id="seguranca" aria-labelledby="t-seg">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Transparencia</span>
+      <h2 id="t-seg">Tus datos, bajo tu control</h2>
+    </div>
+    <div class="grid4">
+      <article class="card">
+        <div class="ico"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></div>
+        <h3>En tu cuenta</h3>
+        <p>Movimientos, cuentas y categorías se guardan en tu cuenta Import Money y solo aparecen después de iniciar sesión.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></div>
+        <h3>No se pide la clave del banco</h3>
+        <p>Importas archivos de extracto: Import Finances nunca te pide la clave de tu banco.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg></div>
+        <h3>Copia de seguridad cuando quieras</h3>
+        <p>Descarga una copia completa de tus datos y restáurala cuando la necesites. También puedes borrar todo.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></div>
+        <h3>Revisas antes de guardar</h3>
+        <p>Nada entra al panel sin tu revisión: categorías, entradas y salidas quedan bajo tu control.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ PERGUNTAS ════════ -->
+<section id="duvidas" aria-labelledby="t-duvidas">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Preguntas frecuentes</span>
+      <h2 id="t-duvidas">Preguntas y respuestas</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>¿El Plan Gratis es realmente gratis?<svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <div class="ans">Sí. El Plan Gratis no tiene cobro ni fecha límite: vale hasta que lo canceles. Permite hasta 2 cuentas bancarias, 2 importaciones de extractos por mes (la cuenta vuelve a empezar el día 1) y 1 objetivo en la pestaña Mi objetivo, sin compartir. Movimientos manuales, panel, vencimientos, categorías y copia de seguridad no tienen límite.</div>
+      </details>
+      <details>
+        <summary>¿Puedo probar antes de suscribirme?<svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <div class="ans">Sí, con el Plan Gratis: usa la plataforma el tiempo que quieras, sin cobro y sin informar forma de pago, dentro de los límites de arriba. Los planes de pago no tienen período de prueba: el primer cobro se hace al suscribirte, por el valor del plan elegido (R$ 24,90 o R$ 14,90 al mes, en reales brasileños). Dentro de los 7 días siguientes a ese cobro puedes pedir el reembolso total.</div>
+      </details>
+      <details>
+        <summary>¿Cuál es la diferencia entre los planes?<svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <div class="ans">El Plan Gratis tiene los límites de arriba. Los dos planes de pago, Mensual y Anual, incluyen todo y solo cambian el período y el precio mensual: tienen las mismas reglas de cancelación y reembolso. Cuanto más largo el plan, menor el precio mensual.</div>
+      </details>
+      <details>
+        <summary>¿Puedo compartir la plataforma con otra persona?<svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <div class="ans">Sí, en los planes de pago. Invitas a 1 persona más por correo, y entra con su propia cuenta de Import Money para ver y editar las mismas finanzas que tú. Puedes cancelar la invitación cuando quieras y su acceso termina en pocos segundos.</div>
+      </details>
+      <details>
+        <summary>¿Puedo cancelar cuando quiera?<svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <div class="ans">Sí. El Plan Mensual es un solo pago: no se renueva solo, así que no hay otro cobro que cancelar. En el Plan Anual, cancelas sin multa: los cobros siguientes se detienen y el acceso completo sigue hasta el final del período pagado. Después puedes seguir con el Plan Gratis, con tus datos guardados. También puedes pedir el reembolso total dentro de los 7 días del primer cobro. Lee la <a href="https://www.importmoney.com/politica-dos-planos-finances" target="_blank" rel="noopener">política de planes (en portugués)</a>.</div>
+      </details>
+      <details>
+        <summary>¿Qué pasa cuando termina el período del plan?<svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <div class="ans">Los planes de pago no se renuevan solos. El Plan Mensual vale por 1 mes y el Anual por 12 meses. Al terminar el período no hay un nuevo cobro: sigues con el Plan Gratis, con tus datos guardados, y puedes suscribirte de nuevo cuando quieras, al precio vigente.</div>
+      </details>
+      <details>
+        <summary>¿Qué archivos puedo importar?<svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <div class="ans">Extractos del banco y de la tarjeta en CSV u OFX (OFX es el formato más confiable). La mayoría de los bancos permite descargar uno de ellos. Cada banco tiene su formato, por eso siempre revisas los movimientos antes de guardar.</div>
+      </details>
+      <details>
+        <summary>¿Mis datos están seguros?<svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <div class="ans">Tus movimientos, cuentas y categorías se guardan en tu cuenta Import Money y solo aparecen después de iniciar sesión. Import Finances nunca te pide la clave del banco. Puedes descargar una copia completa cuando quieras y borrar tus datos en cualquier momento. Lee la <a href="https://www.importmoney.com/politica-de-privacidade-finances" target="_blank" rel="noopener">Política de Privacidad (en portugués)</a>.</div>
+      </details>
+      <details>
+        <summary>¿En qué moneda están los precios?<svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <div class="ans">Los planes se cobran en reales brasileños (BRL): el emisor de tu tarjeta convierte el monto y puede cobrar una comisión. Dentro de la app eliges tu propia moneda.</div>
+      </details>
+      <details>
+        <summary>¿Funciona en el celular?<svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <div class="ans">Sí. La plataforma se adapta al celular, la tableta y la computadora, y encuentras todo igual en cualquier dispositivo. No hace falta instalar nada: solo inicia sesión.</div>
+      </details>
+      <details>
+        <summary>¿Recibo un aviso de las cuentas por pagar en el celular?<svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <div class="ans">Sí. Activa el recordatorio en Ajustes. Cada día a las 8:00 hora de Brasilia (UTC−3), si hay cuentas que vencen ese día, llega “Tienes 2 cuentas por pagar hoy”, incluso con la app cerrada, y el ícono muestra cuántas son. Funciona en Android, en iPhone (app agregada a la pantalla de inicio) y en la computadora.</div>
+      </details>
+      <details>
+        <summary>¿Quién está detrás de Import Finances?<svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <div class="ans">Import Finances es un producto de Import Money, empresa brasileña (registro CNPJ 56.100.819/0001-85). Te suscribes y entras con tu cuenta de miembro de Import Money.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ CHAMADA FINAL ════════ -->
+<section class="final" aria-labelledby="t-final">
+  <div class="wrap">
+    <h2 id="t-final">Empieza hoy a organizar <span class="grad">tu dinero</span></h2>
+    <p>Empieza con el Plan Gratis, sin fecha límite, o suscríbete a un plan de pago con todo incluido. Precios en reales brasileños (BRL).</p>
+    <div class="cta-row">
+      <a class="btn btn-ghost" href="https://www.importmoney.com/import-finances?lang=es" data-cta="gratis">Plan Gratis · R$ 0</a>
+      <a class="btn btn-ghost" href="https://www.wixapis.com/ecom/v1/checkout-templates/ad10a9c8-edd7-438f-aa3e-de7e6f4f5f8e/create-and-redirect-to-checkout?siteId=2bd5f8fe-88bc-4a4d-b1cc-b03c5f2d9f4a" data-cta="assinar-mensal">Plan Mensual · R$ 24,90/mes</a>
+      <a class="btn btn-primary" href="https://www.wixapis.com/ecom/v1/checkout-templates/c80ce85c-e315-4cd8-a98b-fd6424cfa94e/create-and-redirect-to-checkout?siteId=2bd5f8fe-88bc-4a4d-b1cc-b03c5f2d9f4a" data-cta="assinar-anual">Plan Anual · R$ 14,90/mes<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- instalar-app:pop -->
+<div class="instalar-app" id="instalar-app" role="dialog" aria-labelledby="ia-tit" hidden>
+  <button type="button" class="ia-fechar" aria-label="Cerrar"><span aria-hidden="true">×</span></button>
+  <div class="ia-corpo"></div>
+</div>
+<!-- /instalar-app:pop -->
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="#topo" aria-label="Import Finances — volver arriba">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,1 28,8 28,24 16,31 4,24 4,8" fill="#041e13" stroke="#2ec98e" stroke-width="2"/><polygon points="16,6 11,12 14,12 14,18.5 18,18.5 18,12 21,12" fill="#fff"/><polygon points="16,26 21,20 18,20 18,13.5 14,13.5 14,20 11,20" fill="#2ec98e"/></svg>
+      <span>Import <b>Finances</b></span>
+    </a>
+    <p><strong>Import Money</strong> · CNPJ 56.100.819/0001-85 · importmoney.com</p>
+    <p>Import Finances es una herramienta de organización financiera de Import Money. Nada en ella es una recomendación de inversión. Las funciones en Beta pueden cambiar. Los nombres de bancos y servicios pertenecen a sus respectivos titulares.</p>
+    <nav class="foot-links" aria-label="Enlaces del pie"><a href="https://www.importmoney.com/politica-dos-planos-finances" target="_blank" rel="noopener">Política de planes (en portugués)<span class="sr-only"> (se abre en una pestaña nueva)</span></a><a href="https://www.importmoney.com/politica-de-privacidade-finances" target="_blank" rel="noopener">Política de Privacidad (en portugués)<span class="sr-only"> (se abre en una pestaña nueva)</span></a><a href="https://www.importmoney.com/import-finances?lang=es">Entrar en la plataforma</a><a class="foot-ig" href="https://www.instagram.com/import_money/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>Instagram<span class="sr-only"> de Import Money (se abre en una pestaña nueva)</span></a></nav>
+    <p>© 2026 Import Money. Todos los derechos reservados.</p>
+  </div>
+<!--idiomas--><div class="wrap"><span class="idm" role="group" aria-label="Idioma"><a href="../?lang=pt" lang="pt" hreflang="pt" data-idioma="pt">Português</a><a href="../en/" lang="en" hreflang="en" data-idioma="en">English</a><a href="../es/" lang="es" hreflang="es" data-idioma="es" aria-current="true">Español</a></span></div><!--/idiomas-->
+</footer>
+
+<script>
+// Links internos, botões de plano e perguntas. Vale para a moldura do Wix e para a página solta (veja nav-head.js).
+(function () {
+  var h = document.documentElement;
+  var reduzir = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var pop = document.getElementById('planos-rapidos');
+  function $(id) { return document.getElementById(id); }
+  function rola() { return !h.classList.contains('sem-rola'); }
+
+  // O botão "Ver planos e valores" vira abre-e-fecha dos planos quando não dá para rolar; senão é só um botão que rola.
+  function estado() {
+    var g = document.querySelectorAll('[data-planos]');
+    for (var i = 0; i < g.length; i++) {
+      if (pop && !rola()) { g[i].setAttribute('aria-controls', 'planos-rapidos'); g[i].setAttribute('aria-expanded', pop.hidden ? 'false' : 'true'); }
+      else { g[i].removeAttribute('aria-controls'); g[i].removeAttribute('aria-expanded'); }
+    }
+  }
+  function semRola() { h.classList.remove('rola'); h.classList.add('sem-rola'); estado(); }
+
+  // Sem rolar a página de fora, o quadro de planos tem que abrir onde a pessoa está olhando. O IntersectionObserver diz, mesmo numa
+  // moldura de outro endereço, que faixa da moldura está à vista; o quadro abre abaixo do botão se couber, senão acima, e é mantido
+  // dentro dessa faixa. Sem o IntersectionObserver, abre logo abaixo do botão (posição do CSS).
+  function posicionar(gatilho) {
+    pop.style.top = ''; pop.style.bottom = '';
+    if (!window.IntersectionObserver) return;
+    pop.style.visibility = 'hidden';
+    var pronto = false;
+    function mostrar() { if (!pronto) { pronto = true; pop.style.visibility = ''; } }
+    var io = new IntersectionObserver(function (es) {
+      io.disconnect();
+      var vis = es[es.length - 1].intersectionRect, g = gatilho.getBoundingClientRect();
+      if (!(vis.bottom - vis.top > 40)) { mostrar(); return; } // resposta sem sentido: fica logo abaixo do botão
+      var alt = pop.offsetHeight, pai = pop.offsetParent.getBoundingClientRect(), precisa = alt + 20;
+      var abaixo = vis.bottom - g.bottom, acima = g.top - vis.top;
+      var t = (abaixo >= precisa || (acima < precisa && abaixo >= acima)) ? g.bottom + 12 : g.top - 12 - alt;
+      t = Math.max(vis.top + 8, Math.min(t, vis.bottom - alt - 8));
+      pop.style.top = Math.round(t - pai.top) + 'px'; pop.style.bottom = 'auto';
+      mostrar();
+    }, { threshold: [0] });
+    io.observe(h);
+    setTimeout(function () { io.disconnect(); mostrar(); }, 400);
+  }
+  function abrirPlanos(gatilho) {
+    if (!pop) return;
+    pop.hidden = false; estado();
+    posicionar(gatilho || document.querySelector('button[data-planos]'));
+  }
+  function fecharPlanos(devolverFoco) {
+    if (!pop || pop.hidden) return;
+    pop.hidden = true; estado();
+    if (devolverFoco) { var b = document.querySelector('button[data-planos]'); if (b) b.focus(); }
+  }
+
+  // Rola até a seção. Dentro da moldura, confere se a página de fora de fato andou; se não andou (um navegador que passe a bloquear),
+  // passa para o modo "sem-rola" e, se foi o botão de planos, abre o quadro de planos.
+  function conferir(el, aoFalhar) {
+    var visto = false;
+    var io = new IntersectionObserver(function (es) { for (var i = 0; i < es.length; i++) if (es[i].isIntersecting) visto = true; }, { threshold: 0 });
+    io.observe(el);
+    setTimeout(function () { io.disconnect(); if (!visto) { semRola(); if (aoFalhar) aoFalhar(); } }, 1800);
+  }
+  function ir(id, aoFalhar) {
+    var el = $(id); if (!el) return;
+    try { el.scrollIntoView({ behavior: reduzir ? 'auto' : 'smooth', block: 'start' }); } catch (e) { el.scrollIntoView(true); }
+    el.setAttribute('tabindex', '-1');
+    try { el.focus({ preventScroll: true }); } catch (e) {}
+    if (h.classList.contains('em-moldura') && window.IntersectionObserver) conferir(el, aoFalhar);
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var gat = t.closest('[data-planos]');
+    if (gat) {
+      e.preventDefault();
+      if (rola()) ir('planos', function () { abrirPlanos(); });
+      else if (pop) { if (pop.hidden) abrirPlanos(gat); else fecharPlanos(true); }
+      return;
+    }
+    var a = t.closest('a[href^="#"]');
+    if (a && !a.classList.contains('skip')) {
+      var id = a.getAttribute('href').slice(1);
+      if (id && $(id)) { e.preventDefault(); if (rola()) ir(id); }
+      return;
+    }
+    if (t.closest('.pr-fechar')) { fecharPlanos(true); return; }
+    if (pop && !pop.hidden && !t.closest('#planos-rapidos')) fecharPlanos(false);
+  });
+  document.addEventListener('keydown', function (e) { if ((e.key === 'Escape' || e.key === 'Esc') && pop && !pop.hidden) fecharPlanos(true); });
+
+  // Perguntas: uma aberta por vez (a moldura do Wix tem altura fixa; abrir várias empurraria o rodapé para fora dela)
+  var ds = document.querySelectorAll('.faq details');
+  for (var i = 0; i < ds.length; i++) {
+    ds[i].addEventListener('toggle', function (e) {
+      if (!e.target.open) return;
+      for (var j = 0; j < ds.length; j++) if (ds[j] !== e.target) ds[j].open = false;
+    });
+  }
+
+  // Altura da moldura do Wix: o elemento HTML tem altura fixa. Se for maior que a página, a folga é repartida entre as seções (um pouco
+  // mais de respiro em cada uma, no máximo 40 px por lado), guardando o espaço de que a pergunta mais alta precisa ao abrir; assim não
+  // sobra um vazio grande depois do rodapé. Se for menor, as seções ficam mais justas (--ar negativo; no máximo metade do espaço normal
+  // de cada lado) para a página caber, de novo contando a pergunta mais alta. Isso importa no celular: com a página só 10 px mais alta
+  // que a moldura, a moldura rolava por dentro e um deslize do dedo a cada troca de direção ficava preso nela, sem rolar a página do Wix
+  // (medido na página publicada em 2026-10-23). Se nem assim couber, a moldura continua rolando por dentro, para nada ficar fora de alcance.
+  var tAjuste = 0;
+  function ajustarAltura() {
+    if (!h.classList.contains('em-moldura')) return;
+    h.style.setProperty('--ar', '0px');
+    var corpo = document.body, atual = corpo.getBoundingClientRect().height, folga = window.innerHeight - atual;
+    var reserva = 0;
+    for (var i = 0; i < ds.length; i++) { var aberta = ds[i].open; ds[i].open = true; reserva = Math.max(reserva, corpo.getBoundingClientRect().height - atual); ds[i].open = aberta; }
+    var ar = 0, livre = folga - (reserva ? reserva + 24 : 0);
+    if (livre >= 0) {
+      ar = Math.min(40, Math.floor(livre / (2 * (document.querySelectorAll('main section .wrap').length || 1))));
+    } else {
+      var justas = document.querySelectorAll('main>section:not(.hero):not(.trust)>.wrap');
+      var falta = (reserva ? reserva + 4 : 4) - folga; // ao apertar, bastam 4 px de margem
+      if (justas.length && falta > 0) {
+        var normal = parseFloat(getComputedStyle(justas[0].parentNode).paddingTop) || 0;
+        ar = -Math.min(Math.floor(normal / 2), Math.ceil(falta / (2 * justas.length)));
+      }
+    }
+    h.style.setProperty('--ar', ar + 'px');
+  }
+  function agendarAjuste() { clearTimeout(tAjuste); tAjuste = setTimeout(ajustarAltura, 120); }
+  window.addEventListener('resize', agendarAjuste);
+  window.addEventListener('load', agendarAjuste);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(agendarAjuste);
+  ajustarAltura();
+  estado();
+})();
+</script>
+<!-- instalar-app:js -->
+<script>
+// Botão "Instalar o app". O navegador só instala a página de FORA (a do Wix), então quem abre a janela "Instalar app?" é o código
+// personalizado do site (Configurações → Código personalizado), quando este botão pede; o clique aqui dentro vale como gesto lá fora.
+// Sem esse caminho (Safari, Firefox, navegador do Instagram/Facebook, código ainda não colado, aviso do navegador já usado), o botão
+// mostra o passo a passo do aparelho. Mensagens: IF_APP_ESTADO? / IF_APP_ESTADO, IF_APP_INSTALAR / IF_APP_RESULTADO.
+(function () {
+  var PLATAFORMA = 'https://www.importmoney.com/import-finances?lang=es';
+  var LINK = 'https://financas.importmoney.com/es/';
+  var pop = document.getElementById('instalar-app');
+  if (!pop || !document.querySelector('[data-instalar]')) return;
+  var corpo = pop.querySelector('.ia-corpo');
+  var est = { podeInstalar: false, instalado: false }, gatilho = null, espera = 0, aberto = '';
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua);
+  var noApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|Line\/|musical_ly|Bytedance|TikTok|LinkedInApp|Snapchat|Pinterest/i.test(ua);
+  var celular = ios || android || /Mobi/i.test(ua);
+  var firefox = /Firefox\/|FxiOS/.test(ua);
+  var safari = /Safari\//.test(ua) && !/Chrome|Chromium|CriOS|Edg|FxiOS|OPR|SamsungBrowser/.test(ua);
+
+  function enviar(m) { try { window.parent.postMessage(m, '*'); } catch (e) {} }
+  window.addEventListener('message', function (ev) {
+    if (ev.source !== window.parent || window.parent === window) return;
+    var d = ev.data; if (!d || typeof d !== 'object') return;
+    if (d.tipo === 'IF_APP_ESTADO') { est.podeInstalar = !!d.podeInstalar; est.instalado = !!d.instalado; }
+    else if (d.tipo === 'IF_APP_RESULTADO') resultado(d);
+  });
+  if (window.parent !== window) enviar({ tipo: 'IF_APP_ESTADO?' });
+
+  var SHARE = '<svg class="ia-ic" viewBox="0 0 24 24" aria-label="(ícono de cuadrado con flecha hacia arriba)" role="img"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/></svg>';
+  var TELA = '<svg class="ia-ic" viewBox="0 0 24 24" aria-label="(ícono de pantalla con flecha hacia abajo)" role="img"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 7v5M9.5 9.5 12 12l2.5-2.5M8 20h8"/></svg>';
+  var RODAPE = 'Gratis: al abrir la app, crea tu cuenta y empieza con el Plan Gratis.';
+  var CONTEUDO = {
+    'ios-safari': { tit: 'Instálala en el iPhone con Safari', itens: ['Toca <b>Abrir la plataforma</b>, aquí abajo.', 'En la plataforma, toca <b>Compartir</b>' + SHARE + ' en la barra de Safari.', 'Toca <b>Agregar a inicio</b> y luego <b>Agregar</b>.'], nota: 'El ícono de Import Finances queda en la pantalla de inicio y abre la plataforma directamente.', abrir: 'Abrir la plataforma' },
+    'ios-outro': { tit: 'Instálala en el iPhone', itens: ['Toca <b>Abrir la plataforma</b>, aquí abajo.', 'Toca <b>Compartir</b>' + SHARE + ' (en la barra de direcciones o en el menú del navegador).', 'Toca <b>Agregar a inicio</b>.'], nota: 'Si no aparece la opción, abre esta página en Safari y vuelve a tocar Instalar la app.', abrir: 'Abrir la plataforma', copiar: true },
+    'app': { tit: 'Ábrela en el navegador para instalarla', txt: 'Este es el navegador interno de una aplicación (Instagram, Facebook…), que no instala apps.', itens: ['Toca <b>⋯</b> o <b>⋮</b> en la esquina de la pantalla.', 'Elige <b>Abrir en el navegador</b> (o “Abrir en Chrome”, “Abrir en Safari”).', 'En la página que se abra, vuelve a tocar <b>Instalar la app</b>.'], copiar: true },
+    'android': { tit: 'Instálala desde el menú del navegador', itens: ['Toca <b>⋮</b> en la esquina superior derecha.', 'Toca <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.', 'Confirma en <b>Instalar</b>.'], nota: 'Si no aparece la opción, toca ⋮ → <b>Abrir en Chrome</b> e inténtalo de nuevo. Si ya la instalaste, Import Finances está en tu pantalla principal.' },
+    'computador': { tit: 'Instálala desde el navegador', itens: ['En la barra de direcciones, haz clic en el ícono' + TELA + ' (instalar).', 'O abre el menú del navegador (<b>⋮</b> en Chrome, <b>…</b> en Edge) y busca <b>Instalar</b>: en Chrome está en “Transmitir, guardar y compartir”; en Edge, en “Aplicaciones”.', 'Confirma en <b>Instalar</b>.'], nota: 'Si ya la instalaste, abre Import Finances desde el menú Inicio (Windows) o la carpeta Aplicaciones (Mac).' },
+    'mac-safari': { tit: 'Instálala en Mac con Safari', itens: ['Haz clic en <b>Abrir la plataforma</b>, aquí abajo.', 'En el menú <b>Archivo</b> de Safari, haz clic en <b>Agregar al Dock</b>.', 'Confirma en <b>Agregar</b>.'], nota: 'Requiere macOS Sonoma (14) o más nuevo. En Chrome y Edge el botón la instala directamente.', abrir: 'Abrir la plataforma' },
+    'firefox': { tit: 'Firefox no instala aplicaciones de sitios web', txt: 'Abre esta página en Chrome o Edge para instalar Import Finances, o usa la plataforma directamente en el navegador.', abrir: 'Abrir la plataforma', copiar: true },
+    'pronto': { tit: '¡Listo! Import Finances se instaló', txt: celular ? 'El ícono de Import Finances está en la pantalla principal del celular.' : 'Se abre en su propia ventana y queda en el menú Inicio (Windows) o en la carpeta Aplicaciones (Mac).', nota: 'La primera vez que la abras, crea tu cuenta gratis o entra con la tuya.', abrir: 'Abrir Import Finances' },
+    'instalado': { tit: 'La app ya está instalada', txt: celular ? 'Abre Import Finances desde el ícono de la pantalla principal.' : 'Abre Import Finances desde el menú Inicio (Windows) o la carpeta Aplicaciones (Mac).', abrir: 'Abrir la plataforma' },
+  };
+  function passos() {
+    if (noApp) return 'app';
+    if (ios) return safari ? 'ios-safari' : 'ios-outro';
+    if (android) return 'android';
+    if (firefox) return 'firefox';
+    if (safari) return 'mac-safari';
+    return 'computador';
+  }
+
+  function montar(tipo) {
+    var c = CONTEUDO[tipo], s = '<span class="ia-tit" id="ia-tit" tabindex="-1">' + c.tit + '</span>';
+    if (c.txt) s += '<p class="ia-txt">' + c.txt + '</p>';
+    if (c.itens) { s += '<ol class="ia-passos">'; for (var i = 0; i < c.itens.length; i++) s += '<li>' + c.itens[i] + '</li>'; s += '</ol>'; }
+    if (c.nota) s += '<p class="ia-nota">' + c.nota + '</p>';
+    if (c.abrir || c.copiar) {
+      s += '<div class="ia-acoes">';
+      if (c.abrir) s += '<a class="btn btn-primary btn-sm" href="' + PLATAFORMA + '" target="_top">' + c.abrir + '</a>';
+      if (c.copiar) s += '<button type="button" class="btn btn-ghost btn-sm" data-ia-copiar>Copiar el enlace</button>';
+      s += '</div>';
+    }
+    if (tipo !== 'pronto' && tipo !== 'instalado') s += '<p class="ia-rodape">' + RODAPE + '</p>';
+    corpo.innerHTML = s;
+    pop.setAttribute('data-tipo', tipo);
+  }
+
+  // O quadro abre junto do botão que foi clicado e dentro da faixa da moldura que está à vista (o IntersectionObserver informa essa faixa
+  // mesmo numa moldura de outro endereço). Na horizontal, nunca passa da largura da página (senão a moldura ganharia rolagem de lado).
+  function posicionar(aoMostrar) {
+    var anc = pop.parentNode, ra = anc.getBoundingClientRect(), largura = document.documentElement.clientWidth;
+    pop.style.left = Math.round(Math.max(8 - ra.left, Math.min(0, largura - 8 - pop.offsetWidth - ra.left))) + 'px';
+    pop.style.top = ''; pop.style.bottom = '';
+    if (!window.IntersectionObserver || !gatilho) { if (aoMostrar) aoMostrar(); return; }
+    pop.style.visibility = 'hidden';
+    var pronto = false;
+    function mostrar() { if (!pronto) { pronto = true; pop.style.visibility = ''; if (aoMostrar) aoMostrar(); } } // o foco só depois de visível
+    var io = new IntersectionObserver(function (es) {
+      io.disconnect();
+      var vis = es[es.length - 1].intersectionRect, g = gatilho.getBoundingClientRect(), pai = anc.getBoundingClientRect();
+      if (!(vis.bottom - vis.top > 40)) { mostrar(); return; }
+      var alt = pop.offsetHeight, precisa = alt + 20, abaixo = vis.bottom - g.bottom, acima = g.top - vis.top;
+      var t = (abaixo >= precisa || (acima < precisa && abaixo >= acima)) ? g.bottom + 10 : g.top - 10 - alt;
+      t = Math.max(vis.top + 8, Math.min(t, vis.bottom - alt - 8));
+      pop.style.top = Math.round(t - pai.top) + 'px'; pop.style.bottom = 'auto';
+      mostrar();
+    }, { threshold: [0] });
+    io.observe(document.documentElement);
+    setTimeout(function () { io.disconnect(); mostrar(); }, 400);
+  }
+  function marcar(b, on) { var bs = document.querySelectorAll('[data-instalar]'); for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-expanded', on && bs[i] === b ? 'true' : 'false'); }
+  function mostrar(tipo) {
+    if (!gatilho) gatilho = document.querySelector('[data-instalar]');
+    montar(tipo);
+    var anc = gatilho.closest('.ia-ancora') || gatilho.parentNode;
+    if (pop.parentNode !== anc) anc.appendChild(pop);
+    pop.hidden = false; aberto = tipo; marcar(gatilho, true);
+    posicionar(function () { var t = document.getElementById('ia-tit'); if (t) try { t.focus({ preventScroll: true }); } catch (e) {} });
+  }
+  function fechar(devolver) {
+    if (pop.hidden) return;
+    pop.hidden = true; aberto = ''; marcar(null, false);
+    if (devolver && gatilho) try { gatilho.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function ocupado(on) {
+    var bs = document.querySelectorAll('[data-instalar]');
+    for (var i = 0; i < bs.length; i++) {
+      var r = bs[i].querySelector('.ia-rot'); if (!r) continue;
+      if (!r.getAttribute('data-original')) r.setAttribute('data-original', r.textContent);
+      if (on && bs[i] === gatilho) { r.textContent = 'Confirma en la ventana del navegador…'; bs[i].setAttribute('aria-busy', 'true'); }
+      else { r.textContent = r.getAttribute('data-original'); bs[i].removeAttribute('aria-busy'); }
+    }
+  }
+  function resultado(d) {
+    clearTimeout(espera);
+    if (d.resultado === 'abrindo') { fechar(false); ocupado(true); return; }
+    ocupado(false);
+    if (d.resultado === 'aceito') { est.podeInstalar = false; est.instalado = true; mostrar('pronto'); }
+    else if (d.resultado === 'recusado') { est.podeInstalar = false; }
+    else if (d.resultado === 'instalado') mostrar('instalado');
+    else { if (!d.erro) est.podeInstalar = false; mostrar(passos()); } // com erro (ex.: o navegador não viu o clique) o aviso continua valendo
+  }
+  function clicar(b) {
+    if (!pop.hidden && gatilho === b) { fechar(true); return; }
+    gatilho = b;
+    if (est.instalado) { mostrar('instalado'); return; }
+    if (est.podeInstalar) {
+      enviar({ tipo: 'IF_APP_INSTALAR' });
+      clearTimeout(espera);
+      espera = setTimeout(function () { ocupado(false); mostrar(passos()); }, 1500); // a página de fora não respondeu
+      return;
+    }
+    mostrar(passos());
+  }
+  function copiar(btn) {
+    function ok() { btn.textContent = '¡Enlace copiado!'; setTimeout(function () { btn.textContent = 'Copiar el enlace'; }, 2500); }
+    function manual() { // sem acesso à área de transferência (a moldura do Wix não libera): mostra o link selecionado
+      var i = pop.querySelector('.ia-link');
+      if (!i) { i = document.createElement('input'); i.className = 'ia-link'; i.readOnly = true; i.value = LINK; i.setAttribute('aria-label', 'Enlace de esta página'); btn.parentNode.parentNode.insertBefore(i, btn.parentNode.nextSibling); }
+      i.focus(); i.select();
+    }
+    function antigo() {
+      var t = document.createElement('textarea'); t.value = LINK; t.setAttribute('readonly', ''); t.style.position = 'absolute'; t.style.left = '-9999px';
+      document.body.appendChild(t); t.select(); var feito = false;
+      try { feito = document.execCommand('copy'); } catch (e) { feito = false; }
+      document.body.removeChild(t);
+      if (feito) ok(); else manual();
+    }
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(LINK).then(ok, antigo); return; } } catch (e) {}
+    antigo();
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var b = t.closest('[data-instalar]');
+    if (b) { e.preventDefault(); clicar(b); return; }
+    if (t.closest('.ia-fechar')) { fechar(true); return; }
+    var c = t.closest('[data-ia-copiar]');
+    if (c) { copiar(c); return; }
+    if (!pop.hidden && !t.closest('#instalar-app')) fechar(false);
+  });
+  document.addEventListener('keydown', function (e) { if ((e.key === 'Escape' || e.key === 'Esc') && !pop.hidden) fechar(true); });
+  window.addEventListener('resize', function () { if (!pop.hidden) posicionar(null); });
+})();
+</script>
+<!-- /instalar-app:js -->
+
+<!-- medicao:cliques -->
+<script>
+(function () {
+  var EVENTOS = {
+    gratis: { ga: 'generate_lead', meta: 'Lead', nome: 'Plano Gratuito' },
+    instalar: { ga: 'generate_lead', meta: 'Lead', nome: 'Instalar o app (Plano Gratuito)' },
+    desafio: { ga: 'generate_lead', meta: 'Lead', nome: 'Desafio R$ 50 mil' },
+    objetivo: { ga: 'generate_lead', meta: 'Lead', nome: 'Meu objetivo' },
+    analise: { ga: 'generate_lead', meta: 'Lead', nome: 'Análise Financeira' },
+    declareir: { ga: 'generate_lead', meta: 'Lead', nome: 'Declare você mesmo (Imposto de Renda)' },
+    'assinar-mensal': { ga: 'begin_checkout', meta: 'InitiateCheckout', nome: 'Plano Mensal' },
+    'assinar-anual': { ga: 'begin_checkout', meta: 'InitiateCheckout', nome: 'Plano Anual' }
+  };
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[data-cta]') : null;
+    if (!a) return;
+    var e = EVENTOS[a.getAttribute('data-cta')];
+    if (!e) return;
+    var foi = false, ir = function () { if (foi) return; foi = true; window.location.href = a.href; };
+    var simples = ev.button === 0 && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey && !ev.altKey;
+    try { if (window.fbq) fbq('track', e.meta, { content_name: e.nome }); } catch (x) {}
+    try {
+      if (window.gtag) gtag('event', e.ga, { plano: e.nome, link_url: a.href, transport_type: 'beacon', event_callback: simples ? ir : undefined, event_timeout: 300 });
+    } catch (x) {}
+    if (!simples) return;
+    ev.preventDefault();
+    setTimeout(ir, 300);
+  }, true);
+})();
+</script>
+<!-- /medicao:cliques -->
+<!-- aparecer-ao-rolar:js -->
+<script>
+// As seções aparecem conforme a pessoa desce a página (vendas/aplicar-analise.mjs, 27/11/2026). Dentro da moldura do Wix quem rola é a
+// página de fora, mas o IntersectionObserver informa o que está à vista mesmo assim. O topo nunca some. Sem o observador, com "reduzir
+// movimento" ligado, na impressão ou se o observador não responder em 3 s, tudo fica visível. Depois de aparecer, o bloco volta ao normal.
+(function () {
+  var h = document.body;
+  if (!h || !window.IntersectionObserver || !document.querySelectorAll || !h.classList) return;
+  try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) { return; }
+  var SEL = ['main>section:not(.hero):not(.trust) .sec-head', '.objv-topo>*', '.objv-nota', '.anl-topo>*', '.dir-topo>*', '.d50>.wrap>*', '.spot .txt', '.spot .media',
+    '.grid3>*', '.grid4>*', '.steps>*', '.plan-gratis', '.plans>*', '.incl', '.faq>details', '.video-box', '.video-passos', '#video .cta-row', '.final .wrap>*'];
+  var alvos = [];
+  try { alvos = [].slice.call(document.querySelectorAll(SEL.join(','))); } catch (e) { return; }
+  if (!alvos.length) return;
+  var respondeu = false, io = null;
+  function normal(el) { el.removeAttribute('data-rv'); el.classList.remove('rv-on'); el.style.removeProperty('--rv-d'); }
+  function mostrar(el, atraso) {
+    if (atraso) el.style.setProperty('--rv-d', atraso + 's');
+    el.classList.add('rv-on');
+    setTimeout(function () { normal(el); }, atraso * 1000 + 1000);
+  }
+  function tudo() { if (io) io.disconnect(); for (var i = 0; i < alvos.length; i++) normal(alvos[i]); h.classList.remove('rv'); }
+  for (var i = 0; i < alvos.length; i++) alvos[i].setAttribute('data-rv', '');
+  h.classList.add('rv');
+  try {
+    io = new IntersectionObserver(function (es) {
+      respondeu = true;
+      for (var i = 0, k = 0; i < es.length; i++) {
+        var e = es[i];
+        if (e.isIntersecting && (e.intersectionRatio >= 0.12 || e.intersectionRect.height >= 80)) {
+          io.unobserve(e.target);
+          mostrar(e.target, Math.min(k++, 5) * 0.08);
+        }
+      }
+    }, { threshold: [0, 0.12, 0.25] });
+    for (var j = 0; j < alvos.length; j++) io.observe(alvos[j]);
+  } catch (e) { tudo(); return; }
+  setTimeout(function () { if (!respondeu) tudo(); }, 3000);
+  window.addEventListener('beforeprint', tudo);
+})();
+</script>
+<!-- /aparecer-ao-rolar:js -->
+<!-- visual-escuro:js -->
+<script>
+// Cédulas da página de vendas (vendas/aplicar-visual-escuro.mjs, 01/12/2026). Uma cédula ILUSTRATIVA, desenhada aqui mesmo (não imita o
+// Real), cai acompanhando a rolagem, ondulando e girando de um lado para o outro; no topo e no fim da página caem outras menores.
+// Dentro da moldura do Wix quem rola é a página de fora, e a moldura (de outro endereço, com a altura da página) não recebe a rolagem:
+// a faixa à vista é descoberta com marcadores finos observados pelo IntersectionObserver, que funciona mesmo assim.
+// Com "reduzir movimento" ligado, ou sem canvas/IntersectionObserver, nada é criado.
+// 2ª versão (01/12, "a cédula está tremendo muito" e "os cantos não estão lisos"):
+//   • o desenho é uma malha em WebGL com a imagem da cédula (bordas filtradas, sem fatias); sem WebGL, a cédula é desenhada plana;
+//   • o movimento usa uma mola sem repique e todas as fases são acumuladas quadro a quadro (antes a ondulação multiplicava o tempo
+//     total da página pela velocidade da rolagem e dava saltos).
+(function () {
+  // só começa depois que a página terminou de carregar: preparar o desenho em 3D nunca atrasa o texto nem os botões
+  if (document.readyState === 'complete') setTimeout(iniciar, 150); else window.addEventListener('load', function () { setTimeout(iniciar, 150); });
+  function iniciar() {
+  try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) { return; }
+  if (!window.IntersectionObserver || !window.requestAnimationFrame || !document.body) return;
+  var corpo = document.body, LARG = 640, ALT = 300;
+  // a imagem usada pelo WebGL: 1024×512 (potência de 2, para as versões reduzidas), com uma folga transparente em volta que alisa as bordas
+  var TW = 1024, TH = 512, FOLGA = 8;
+
+  // ───────── o desenho da cédula (frente e verso) ─────────
+  function tela(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+  function cantos(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  function hexagono(g, cx, cy, r) { g.beginPath(); for (var i = 0; i < 6; i++) { var a = -Math.PI / 2 + i * Math.PI / 3; g[i ? 'lineTo' : 'moveTo'](cx + r * Math.cos(a), cy + r * Math.sin(a)); } g.closePath(); }
+  function roseta(g, cx, cy, r, petalas, cor) {
+    g.strokeStyle = cor; g.lineWidth = 1;
+    for (var k = 0; k < 5; k++) {
+      g.beginPath();
+      for (var i = 0; i <= 240; i++) { var a = i / 240 * Math.PI * 2, m = r * (0.55 + k * 0.1) + Math.sin(a * petalas + k) * r * 0.13; g[i ? 'lineTo' : 'moveTo'](cx + m * Math.cos(a), cy + m * Math.sin(a)); }
+      g.stroke();
+    }
+  }
+  function logo(g, cx, cy, r) {
+    hexagono(g, cx, cy, r); g.fillStyle = '#041e13'; g.fill(); g.lineWidth = r * 0.13; g.strokeStyle = '#3df0a8'; g.stroke();
+    var u = r / 15;
+    g.fillStyle = '#fff'; g.beginPath(); g.moveTo(cx, cy - 10 * u); g.lineTo(cx - 5 * u, cy - 4 * u); g.lineTo(cx - 2 * u, cy - 4 * u); g.lineTo(cx - 2 * u, cy + 2.5 * u); g.lineTo(cx + 2 * u, cy + 2.5 * u); g.lineTo(cx + 2 * u, cy - 4 * u); g.lineTo(cx + 5 * u, cy - 4 * u); g.fill();
+    g.fillStyle = '#3df0a8'; g.beginPath(); g.moveTo(cx, cy + 10 * u); g.lineTo(cx + 5 * u, cy + 4 * u); g.lineTo(cx + 2 * u, cy + 4 * u); g.lineTo(cx + 2 * u, cy - 2.5 * u); g.lineTo(cx - 2 * u, cy - 2.5 * u); g.lineTo(cx - 2 * u, cy + 4 * u); g.lineTo(cx - 5 * u, cy + 4 * u); g.fill();
+  }
+  var FONTE = "'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif";
+  // desenha num canvas de qualquer tamanho, deixando `folga` px transparentes em volta
+  function desenhar(c, verso, folga) {
+    var g = c.getContext('2d');
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height);
+    g.setTransform((c.width - 2 * folga) / LARG, 0, 0, (c.height - 2 * folga) / ALT, folga, folga);
+    var f = g.createLinearGradient(0, 0, LARG, ALT);
+    f.addColorStop(0, verso ? '#0c5c3e' : '#0f7a50'); f.addColorStop(0.5, verso ? '#13845a' : '#1aa56c'); f.addColorStop(1, verso ? '#084630' : '#0a5a3b');
+    cantos(g, 0, 0, LARG, ALT, 18); g.fillStyle = f; g.fill();
+    g.save(); g.clip();
+    g.strokeStyle = 'rgba(210,255,232,.13)'; g.lineWidth = 1;
+    for (var y = -20; y < ALT + 20; y += 9) { g.beginPath(); for (var x = 0; x <= LARG; x += 8) g[x ? 'lineTo' : 'moveTo'](x, y + Math.sin(x / 42 + y / 23) * 7); g.stroke(); }
+    roseta(g, verso ? 150 : 490, 150, 118, verso ? 14 : 18, 'rgba(220,255,236,.30)');
+    var faixa = g.createLinearGradient(0, 0, 0, ALT); faixa.addColorStop(0, '#f6e3a6'); faixa.addColorStop(0.5, '#c9a548'); faixa.addColorStop(1, '#f1da93');
+    g.fillStyle = faixa; g.globalAlpha = 0.85; g.fillRect(verso ? 470 : 150, 0, 13, ALT); g.globalAlpha = 1;
+    g.restore();
+    cantos(g, 14, 14, LARG - 28, ALT - 28, 11); g.strokeStyle = 'rgba(233,203,122,.85)'; g.lineWidth = 3; g.stroke();
+    cantos(g, 23, 23, LARG - 46, ALT - 46, 7); g.strokeStyle = 'rgba(224,255,238,.45)'; g.lineWidth = 1; g.stroke();
+    g.textBaseline = 'alphabetic'; g.fillStyle = '#eafff4';
+    if (!verso) {
+      g.textAlign = 'left'; g.font = '800 19px ' + FONTE; g.fillText('I M P O R T   F I N A N C E S', 190, 62);
+      g.font = '800 118px ' + FONTE; g.fillText('$', 188, 200);
+      g.font = '700 17px ' + FONTE; g.fillStyle = 'rgba(234,255,244,.82)'; g.fillText('tus finanzas en un solo panel', 192, 244);
+      g.fillStyle = '#f3dc98'; g.font = '800 46px ' + FONTE; g.fillText('100', 42, 78); g.textAlign = 'right'; g.fillText('100', LARG - 40, ALT - 40);
+      logo(g, 490, 150, 62);
+    } else {
+      logo(g, 150, 150, 74);
+      g.textAlign = 'left'; g.fillStyle = '#eafff4'; g.font = '800 60px ' + FONTE; g.fillText('Import', 255, 142); g.fillStyle = '#7dffc6'; g.fillText('Finances', 255, 205);
+      g.fillStyle = '#f3dc98'; g.font = '800 40px ' + FONTE; g.textAlign = 'right'; g.fillText('100', LARG - 40, 72); g.textAlign = 'left'; g.fillText('100', 42, ALT - 40);
+    }
+  }
+  var frente = tela(TW, TH), costas = tela(TW, TH), pequena = tela(360, 175);
+  function desenharTudo() { desenhar(frente, false, FOLGA); desenhar(costas, true, FOLGA); desenhar(pequena, false, 6); }
+  desenharTudo();
+
+  // ───────── cédulas que caem no topo e na chamada final ─────────
+  var chuvas = [];
+  function chuva(alvo, lista) {
+    if (!alvo) return;
+    var d = document.createElement('div'); d.className = 'vb-chuva vb-parada'; d.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < lista.length; i++) {
+      var p = lista[i], n = document.createElement('i');
+      var v = { '--x': p[0] + '%', '--w': p[1] + 'px', '--o': p[2], '--d': p[3] + 'px', '--t': p[4] + 's', '--a': '-' + p[5] + 's', '--r': p[6] + 'deg' };
+      for (var k in v) n.style.setProperty(k, v[k]);
+      d.appendChild(n);
+    }
+    alvo.insertBefore(d, alvo.firstChild); chuvas.push(d);
+  }
+  function usarImagem() { try { document.documentElement.style.setProperty('--vb-nota', 'url(' + pequena.toDataURL('image/png') + ')'); } catch (e) {} }
+  usarImagem();
+  var estreita = corpo.clientWidth < 560;
+  // x (%), largura, opacidade, desfoque, duração, adiantamento, inclinação
+  chuva(document.querySelector('.hero'), estreita
+    ? [[6, 54, 0.22, 1.5, 15, 3, -18], [74, 42, 0.18, 2, 19, 11, 24]]
+    : [[3, 92, 0.24, 1.5, 17, 2, -18], [31, 54, 0.16, 3, 23, 9, 30], [56, 70, 0.14, 3, 20, 15, -32], [88, 110, 0.22, 1.5, 15, 6, 16], [72, 46, 0.14, 4, 26, 19, 8]]);
+  chuva(document.querySelector('.final'), estreita // as maiores nas bordas; atrás do texto só as pequenas e apagadas
+    ? [[-3, 58, 0.5, 0, 8, 1, -20], [24, 34, 0.18, 2, 11, 5, 26], [66, 34, 0.18, 2, 9, 3, 14], [86, 52, 0.45, 0, 12, 8, -30]]
+    : [[2, 128, 0.75, 0, 9, 1, -20], [9, 70, 0.4, 2, 13, 6, 26], [15, 96, 0.5, 0.5, 11, 3, 8], [78, 90, 0.5, 0.5, 10, 7, -14], [85, 66, 0.4, 2, 14, 2, 32], [91, 118, 0.75, 0, 8.5, 5, 18], [34, 44, 0.14, 3, 16, 10, -34], [60, 50, 0.14, 3, 15, 4, 22]]);
+  var vigiaChuva = new IntersectionObserver(function (es) { for (var i = 0; i < es.length; i++) es[i].target.classList.toggle('vb-parada', !es[i].isIntersecting); });
+  for (var c = 0; c < chuvas.length; c++) vigiaChuva.observe(chuvas[c]);
+
+  // ───────── a faixa da página que está à vista ─────────
+  var camada = document.createElement('div'); camada.className = 'vb-camada'; camada.setAttribute('aria-hidden', 'true'); corpo.appendChild(camada);
+  var solta = window.top === window; // fora de moldura a própria janela rola
+  var vistos = {}, observador = null, PASSO = 60, altura = 0;
+  function marcar() {
+    altura = corpo.offsetHeight;
+    if (solta) return;
+    if (observador) observador.disconnect();
+    var velhos = camada.querySelectorAll('.vb-sent'); for (var i = 0; i < velhos.length; i++) camada.removeChild(velhos[i]);
+    vistos = {};
+    observador = new IntersectionObserver(function (es) {
+      for (var i = 0; i < es.length; i++) {
+        var e = es[i], k = e.target.getAttribute('data-i');
+        if (e.isIntersecting && e.intersectionRect.height > 0) vistos[k] = [e.intersectionRect.top + (window.pageYOffset || 0), e.intersectionRect.bottom + (window.pageYOffset || 0)];
+        else delete vistos[k];
+      }
+      acordar();
+    }, { threshold: [0, 0.17, 0.34, 0.5, 0.67, 0.84, 1] });
+    var n = Math.ceil(altura / PASSO);
+    for (var j = 0; j < n; j++) {
+      var s = document.createElement('i'); s.className = 'vb-sent'; s.setAttribute('data-i', j);
+      s.style.top = (j * PASSO) + 'px'; s.style.height = Math.min(PASSO, altura - j * PASSO) + 'px';
+      camada.appendChild(s); observador.observe(s);
+    }
+  }
+  var ultima = null;
+  function faixa() {
+    if (solta) { var y = window.pageYOffset || 0; return [y, y + window.innerHeight]; }
+    var a = Infinity, b = -Infinity, k;
+    for (k in vistos) { if (vistos[k][0] < a) a = vistos[k][0]; if (vistos[k][1] > b) b = vistos[k][1]; }
+    if (b > a) ultima = [a, b];
+    return ultima;
+  }
+
+  // zonas em que a cédula fica discreta (leitura de preços e perguntas) ou some (rodapé)
+  var zonas = [];
+  function medirZonas() {
+    zonas = [];
+    var lista = [['#planos', 0.2], ['#duvidas', 0.25], ['.foot', 0]];
+    for (var i = 0; i < lista.length; i++) { var el = document.querySelector(lista[i][0]); if (el) { var r = el.getBoundingClientRect(), y = r.top + (window.pageYOffset || 0); zonas.push([y, y + r.height, lista[i][1]]); } }
+  }
+
+  // ───────── o desenho em WebGL: um retângulo dividido em muitos pedaços, que ondula e gira em 3 dimensões ─────────
+  // a = ponto da imagem (0..1); d = largura, altura, fase da onda, tamanho da onda; r = giros; o = tamanho do quadro
+  var VERTICES = 'attribute vec2 a;uniform vec4 d;uniform vec3 r;uniform vec2 o;varying vec2 u;varying vec3 n;' +
+    'void main(){float W=d.x,H=d.y,f=d.z,A=d.w*W;vec3 p=vec3((a.x-.5)*W,(.5-a.y)*H,0.);float k=a.x*5.4+f,q=a.y*3.+f*.7;' +
+    'p.z=sin(k)*A+sin(q)*A*.35;p.y+=sin(k*.8)*A*.35;vec3 m=normalize(vec3(-cos(k)*A*5.4/W,cos(q)*A*1.05/H,1.));' +
+    'float c=cos(r.x),s=sin(r.x);p.yz=mat2(c,s,-s,c)*p.yz;m.yz=mat2(c,s,-s,c)*m.yz;' +
+    'c=cos(r.y);s=sin(r.y);p.xz=mat2(c,s,-s,c)*p.xz;m.xz=mat2(c,s,-s,c)*m.xz;' +
+    'c=cos(r.z);s=sin(r.z);p.xy=mat2(c,s,-s,c)*p.xy;m.xy=mat2(c,s,-s,c)*m.xy;' +
+    'float P=1000./(1000.-p.z);u=a;n=m;gl_Position=vec4(p.x*P*2./o.x,p.y*P*2./o.y,-p.z/1200.,1.);}';
+  var PIXELS = 'precision mediump float;uniform sampler2D F,V;varying vec2 u;varying vec3 n;' +
+    'void main(){vec4 c=gl_FrontFacing?texture2D(F,u):texture2D(V,vec2(1.-u.x,u.y));if(c.a<.004)discard;' +
+    'vec3 m=normalize(n)*(gl_FrontFacing?1.:-1.);vec3 L=normalize(vec3(-.35,.55,.76));' +
+    'float l=.6+.5*max(dot(m,L),0.);float e=pow(max(dot(reflect(-L,m),vec3(0.,0.,1.)),0.),22.)*.2;gl_FragColor=vec4(c.rgb*l+e*c.a,c.a);}';
+  var COLUNAS = 56, LINHAS = 10;
+  function iniciarGL(n) {
+    var gl = null, op = { alpha: true, antialias: true, premultipliedAlpha: true };
+    try { gl = n.el.getContext('webgl', op) || n.el.getContext('experimental-webgl', op); } catch (e) { gl = null; }
+    if (!gl) return false;
+    function compilar(tipo, texto) { var s = gl.createShader(tipo); gl.shaderSource(s, texto); gl.compileShader(s); return s; }
+    var prog = gl.createProgram();
+    gl.attachShader(prog, compilar(gl.VERTEX_SHADER, VERTICES)); gl.attachShader(prog, compilar(gl.FRAGMENT_SHADER, PIXELS)); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+    gl.useProgram(prog);
+    var pontos = [], ordem = [], i, j;
+    for (j = 0; j <= LINHAS; j++) for (i = 0; i <= COLUNAS; i++) pontos.push(i / COLUNAS, j / LINHAS);
+    for (j = 0; j < LINHAS; j++) for (i = 0; i < COLUNAS; i++) { var p = j * (COLUNAS + 1) + i, q = p + COLUNAS + 1; ordem.push(p, q, p + 1, p + 1, q, q + 1); }
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pontos), gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ordem), gl.STATIC_DRAW);
+    var a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    gl.uniform1i(gl.getUniformLocation(prog, 'F'), 0); gl.uniform1i(gl.getUniformLocation(prog, 'V'), 1);
+    gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
+    n.gl = gl; n.d = gl.getUniformLocation(prog, 'd'); n.r = gl.getUniformLocation(prog, 'r'); n.q = gl.getUniformLocation(prog, 'o'); n.total = ordem.length;
+    n.tex = [gl.createTexture(), gl.createTexture()];
+    enviarImagens(n);
+    return true;
+  }
+  function enviarImagens(n) {
+    var gl = n.gl; if (!gl) return;
+    var nitidez = gl.getExtension('EXT_texture_filter_anisotropic') || gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    var imagens = [frente, costas];
+    for (var i = 0; i < 2; i++) {
+      gl.activeTexture(i ? gl.TEXTURE1 : gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, n.tex[i]);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, imagens[i]);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      if (nitidez) gl.texParameterf(gl.TEXTURE_2D, nitidez.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+      gl.generateMipmap(gl.TEXTURE_2D);
+    }
+  }
+
+  // ───────── as duas cédulas que acompanham a rolagem ─────────
+  function nova(escala, demora, fase, opacidade, onde) {
+    var n = { el: document.createElement('canvas'), escala: escala, demora: demora, fase: fase, forca: opacidade, onde: onde, y: null, v: 0, antes: 0, ritmo: 0, pressa: 0, onda: fase, o: 0, w: 0, cw: 0, ch: 0, dx: 0, vdx: 0, lado: 0, gl: null, g: null };
+    camada.appendChild(n.el); n.el.style.opacity = 0;
+    if (!iniciarGL(n)) { try { n.g = n.el.getContext('2d'); } catch (e) { n.g = null; } if (!n.g) { camada.removeChild(n.el); n.el = document.createElement('canvas'); camada.appendChild(n.el); n.g = n.el.getContext('2d'); } }
+    n.el.addEventListener('webglcontextlost', function (e) { e.preventDefault(); n.gl = null; });
+    n.el.addEventListener('webglcontextrestored', function () { iniciarGL(n); });
+    return n;
+  }
+  // 2º número = demora da mola em segundos: longa o bastante para a cédula não repetir cada "clique" da roda do mouse
+  var notas = [nova(1, 0.42, 0, 1, 0.55), nova(0.56, 0.57, Math.PI, 0.5, 0.25)];
+  // desenha com pelo menos o dobro de pontos da tela: as bordas ficam lisas mesmo em monitor comum
+  var larguraPagina = 0, nitido = Math.max(2, Math.min(2.5, window.devicePixelRatio || 1));
+  function dimensionar() {
+    larguraPagina = corpo.clientWidth;
+    var base = larguraPagina < 560 ? 96 : Math.max(180, Math.min(280, larguraPagina * 0.175));
+    for (var i = 0; i < notas.length; i++) {
+      var n = notas[i]; n.w = Math.round(base * n.escala); n.cw = Math.round(n.w * 1.5); n.ch = Math.round(n.w * 1.24);
+      var pw = Math.round(n.cw * nitido), ph = Math.round(n.ch * nitido);
+      if (n.el.width !== pw || n.el.height !== ph) { n.el.width = pw; n.el.height = ph; n.el.style.width = n.cw + 'px'; n.el.style.height = n.ch + 'px'; }
+    }
+  }
+  function pintar(n, rx, ry, rz, tamanho) {
+    var w = n.w, h = w * ALT / LARG, gl = n.gl;
+    if (gl) {
+      gl.viewport(0, 0, n.el.width, n.el.height); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.uniform4f(n.d, w * TW / (TW - 2 * FOLGA), h * TH / (TH - 2 * FOLGA), n.onda, tamanho); gl.uniform3f(n.r, rx, ry, rz); gl.uniform2f(n.q, n.cw, n.ch);
+      gl.drawElements(gl.TRIANGLES, n.total, gl.UNSIGNED_SHORT, 0);
+    } else if (n.g) { // sem WebGL: a cédula plana, girando
+      var g = n.g, k = n.el.width / n.cw, cos = Math.cos(ry);
+      g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, n.cw, n.ch); g.translate(n.cw / 2, n.ch / 2); g.rotate(-rz); g.scale(0.3 + 0.7 * Math.abs(cos), Math.cos(rx));
+      g.imageSmoothingQuality = 'high';
+      var lw = w * TW / (TW - 2 * FOLGA), lh = h * TH / (TH - 2 * FOLGA);
+      g.drawImage(cos >= 0 ? frente : costas, -lw / 2, -lh / 2, lw, lh);
+    }
+  }
+  // mola sem repique (amortecimento crítico): chega suave ao destino, sem solavancos quando o destino anda aos passos
+  function mola(n, alvo, dt) {
+    var w = 2 / n.demora, x = w * dt, e = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x), dif = n.y - alvo, tmp = (n.v + w * dif) * dt;
+    n.v = (n.v - w * tmp) * e; n.y = alvo + (dif + tmp) * e;
+  }
+
+  // ───────── o mouse (ou o dedo) sobre a cédula maior: ela sai de lado, para não atrapalhar a leitura (01/12/2026) ─────────
+  // A cédula não recebe cliques; a posição do ponteiro é anotada em relação à faixa à vista, para continuar certa quando a página rola
+  // com o mouse parado. No toque, vale por 2,5 s.
+  var rodando = false, antes = 0, tempo = 0, ponteiro = null;
+  function anotar(e) { var v = faixa(); if (v) ponteiro = { x: e.clientX + (window.pageXOffset || 0), y: e.clientY + (window.pageYOffset || 0) - v[0], ate: e.pointerType === 'touch' ? tempo + 2.5 : Infinity }; }
+  document.addEventListener('pointermove', anotar, { passive: true });
+  document.addEventListener('pointerdown', anotar, { passive: true });
+  document.documentElement.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') ponteiro = null; });
+  // quanto a cédula (que passaria por `x`) precisa se afastar para o lado
+  function desviar(n, x, topo, dt) {
+    var alvo = 0;
+    if (ponteiro && tempo > ponteiro.ate) ponteiro = null;
+    if (ponteiro) {
+      var px = ponteiro.x, py = topo + ponteiro.y, folga = n.lado ? 1.15 : 1; // já desviando: só volta quando o ponteiro se afasta um pouco mais
+      var naAltura = Math.abs(py - n.y) < n.w * 0.46 * folga, meia = n.w * 0.6 * folga;
+      if (naAltura && (Math.abs(px - x) < meia || Math.abs(px - x - n.dx) < meia)) {
+        var longe = n.w * 0.9, sobra = n.w * 0.15; // pode passar um pouco da borda da página
+        if (!n.lado) n.lado = x >= larguraPagina / 2 ? 1 : -1; // para a borda mais próxima…
+        if (px + n.lado * longe < -sobra || px + n.lado * longe > larguraPagina + sobra) n.lado = -n.lado; // …ou para o outro lado, se ali não couber
+        alvo = px + n.lado * longe - x;
+        if (alvo * n.lado < 0) alvo = 0; // já está desse lado, longe o bastante
+      } else n.lado = 0;
+    } else n.lado = 0;
+    // a mesma mola sem repique, mais rápida
+    var w = 2 / 0.22, k = w * dt, e = 1 / (1 + k + 0.48 * k * k + 0.235 * k * k * k), dif = n.dx - alvo, tmp = (n.vdx + w * dif) * dt;
+    n.vdx = (n.vdx - w * tmp) * e; n.dx = alvo + (dif + tmp) * e;
+    return x + n.dx;
+  }
+
+  function quadro(agora) {
+    if (document.hidden) { rodando = false; return; }
+    var dt = Math.max(0.001, Math.min(0.05, antes ? (agora - antes) / 1000 : 0.016)); antes = agora; tempo += dt;
+    var v = faixa();
+    if (v) {
+      var alto = v[1] - v[0], janela = !!document.querySelector('#planos-rapidos:not([hidden]),#instalar-app:not([hidden])'); // janela aberta: nada passa por cima
+      for (var i = 0; i < notas.length; i++) {
+        var n = notas[i];
+        var alvo = Math.max(n.ch / 2, Math.min(altura - n.ch / 2, v[0] + alto * n.onde + Math.sin(tempo * 0.9 + n.fase) * 10));
+        // primeira vez, ou longe demais (um salto pelo menu): reaparece pouco acima da faixa à vista e cai até o lugar
+        if (n.y === null) { n.y = n.antes = alvo; n.v = n.ritmo = 0; } else if (Math.abs(alvo - n.y) > alto * 2) { n.y = n.antes = alvo - (alvo > n.y ? 1 : -1) * alto * 0.7; n.v = n.ritmo = 0; }
+        // o ritmo da descida (bem amaciado) adianta o destino, para a demora da mola não deixar a cédula para trás
+        var passo = Math.max(-3000, Math.min(3000, (alvo - n.antes) / dt)); n.antes = alvo;
+        n.ritmo += (passo - n.ritmo) * (1 - Math.exp(-dt * 3.5));
+        mola(n, alvo + Math.max(-alto * 0.9, Math.min(alto * 0.9, n.ritmo * n.demora * 0.9)), dt);
+        n.pressa += (Math.min(1, Math.abs(n.v) / 1800) - n.pressa) * (1 - Math.exp(-dt * 2));
+        n.onda = (n.onda + dt * (2 + n.pressa * 1.2)) % (Math.PI * 20); // 20π: volta ao começo sem salto nas duas ondas
+        // de um lado para o outro: demora um pouco nas bordas e atravessa entre uma e outra
+        var ciclo = n.y / 820 + n.fase, lado = Math.tanh(1.5 * Math.sin(ciclo)) / Math.tanh(1.5);
+        var folga = larguraPagina < 560 ? n.w * 0.1 : n.w * 0.5; // no celular ela passa mais pelas bordas, para não cobrir o texto
+        var x = larguraPagina / 2 + lado * Math.max(0, larguraPagina / 2 - folga);
+        if (i === 0) x = desviar(n, x, v[0], dt); // só a maior: a outra é pequena e quase transparente
+        var rz = -(Math.cos(ciclo) * 0.28 + Math.sin(tempo * 0.9 + n.fase) * 0.05 + (n.fase ? 0.2 : -0.12));
+        var ry = n.y / 900 + Math.sin(tempo * 0.5 + n.fase) * 0.45 + n.fase * 0.5;
+        var rx = Math.sin(n.y / 720 + tempo * 0.45 + n.fase) * 0.4;
+        pintar(n, rx, ry, rz, 0.045 + n.pressa * 0.012);
+        var op = n.forca; for (var z = 0; z < zonas.length; z++) if (n.y >= zonas[z][0] && n.y <= zonas[z][1]) op = n.forca * zonas[z][2];
+        if (janela) op = 0;
+        n.o += (op - n.o) * (1 - Math.exp(-dt * (janela ? 20 : 4)));
+        n.el.style.opacity = n.o.toFixed(3);
+        n.el.style.transform = 'translate3d(' + (x - n.cw / 2).toFixed(2) + 'px,' + (n.y - n.ch / 2).toFixed(2) + 'px,0)';
+      }
+    }
+    requestAnimationFrame(quadro);
+  }
+  function acordar() { if (!rodando && !document.hidden) { rodando = true; antes = 0; requestAnimationFrame(quadro); } }
+
+  var tMedir = 0;
+  function tudo() { dimensionar(); if (Math.abs(corpo.offsetHeight - altura) > 20 || !altura) marcar(); medirZonas(); acordar(); }
+  function agendar() { clearTimeout(tMedir); tMedir = setTimeout(tudo, 250); }
+  tudo();
+  window.addEventListener('resize', agendar);
+  window.addEventListener('load', agendar);
+  document.addEventListener('visibilitychange', acordar);
+  document.addEventListener('toggle', agendar, true);
+  // as letras da cédula: redesenha quando a fonte da página chega (se não chegar, fica a do aparelho)
+  function redesenhar() { desenharTudo(); usarImagem(); for (var i = 0; i < notas.length; i++) enviarImagens(notas[i]); agendar(); }
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(redesenhar); window.addEventListener('load', function () { document.fonts.ready.then(redesenhar); }); }
+
+  // luz que segue o ponteiro nos cartões
+  try {
+    if (matchMedia('(hover: hover)').matches) document.addEventListener('pointermove', function (e) {
+      var el = e.target && e.target.closest && e.target.closest('.card,.step,.incl,.plan-gratis,.plan'); if (!el) return;
+      var r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+  } catch (e) {}
+  }
+})();
+</script>
+<!-- /visual-escuro:js -->
+<!--idiomas--><script>
+/* guarda o idioma escolhido no seletor, para a próxima visita */
+document.addEventListener('click', function (e) {
+  var a = e.target && e.target.closest ? e.target.closest('.idm a[data-idioma]') : null;
+  if (a) { try { localStorage.setItem('imfin:vendas-idioma', a.getAttribute('data-idioma')); } catch (x) {} }
+});
+</script><!--/idiomas-->
+</body>
+</html>

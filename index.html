@@ -2,6 +2,27 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<!--idiomas--><script>
+/* Quem acessa de fora do Brasil vê a página no seu idioma (07/12/2026). O endereço leva junto os parâmetros dos anúncios. */
+(function () {
+  try {
+    if (window.top !== window) return;
+    var ua = navigator.userAgent || '';
+    if (/bot|crawl|spider|slurp|facebookexternalhit|lighthouse|preview/i.test(ua)) return;
+    var pedido = /[?&]lang=(pt|en|es)(?:&|$)/i.exec(location.search), i = pedido ? pedido[1].toLowerCase() : '';
+    if (i) { try { localStorage.setItem('imfin:vendas-idioma', i); } catch (e) {} }
+    if (!i) { try { i = localStorage.getItem('imfin:vendas-idioma') || ''; } catch (e) {} }
+    if (!i) {
+      var fuso = '';
+      try { fuso = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      var nav = String((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+      if (/^(America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Maceio|Belem|Santarem|Manaus|Porto_Velho|Boa_Vista|Cuiaba|Campo_Grande|Rio_Branco|Porto_Acre|Eirunepe|Araguaina|Noronha)|Brazil\/)/.test(fuso) || !nav || nav.indexOf('pt') === 0) i = 'pt';
+      else i = nav.indexOf('es') === 0 ? 'es' : 'en';
+    }
+    if (i === 'en' || i === 'es') location.replace(i + '/' + location.search + location.hash);
+  } catch (e) {}
+})();
+</script><!--/idiomas-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Import Finances — controle financeiro pessoal | Import Money</title>
@@ -9,6 +30,10 @@
 <link rel="icon" href="icone-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://financas.importmoney.com/">
+<!--idiomas--><link rel="alternate" hreflang="pt-BR" href="https://financas.importmoney.com/">
+<link rel="alternate" hreflang="en" href="https://financas.importmoney.com/en/">
+<link rel="alternate" hreflang="es" href="https://financas.importmoney.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://financas.importmoney.com/en/"><!--/idiomas-->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://financas.importmoney.com/">
 <meta property="og:title" content="Import Finances — controle financeiro pessoal | Import Money">
@@ -671,6 +696,19 @@ fbq('init', '4142417609388326');
 fbq('track', 'PageView');
 </script>
 <!-- /medicao -->
+<!--idiomas--><style>
+.idm{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
+.idm a{display:inline-block;min-width:30px;padding:5px 6px;border-radius:8px;text-align:center;font-size:12.5px;font-weight:700;letter-spacing:.02em;text-decoration:none;color:var(--text2)}
+.idm a:hover{text-decoration:underline}
+.idm a[aria-current]{background:var(--green-dim);color:var(--text)}
+.faixa-entrar .wrap .idm{margin-right:auto;order:-1}
+.faixa-entrar .btn{white-space:nowrap}
+.faixa-entrar .wrap{gap:8px}
+.foot .idm{gap:14px}
+.foot .idm a{min-width:0;padding:4px 0;font-size:14px}
+.foot .idm a[aria-current]{background:none;text-decoration:underline}
+@media(max-width:520px){.top-acoes .idm{display:none}}
+</style><!--/idiomas-->
 </head>
 <body>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -701,7 +739,7 @@ fbq('track', 'PageView');
 
 
 <aside class="faixa-entrar" aria-label="Acesso para assinantes">
-  <div class="wrap"><span>Já é assinante?</span><a class="btn btn-ghost btn-xs" href="https://www.importmoney.com/import-finances" aria-label="Entrar na plataforma Import Finances">Entrar</a></div>
+  <div class="wrap"><!--idiomas--><span class="idm" role="group" aria-label="Idioma"><a href="?lang=pt" lang="pt" hreflang="pt" data-idioma="pt" aria-current="true" aria-label="Português">PT</a><a href="en/" lang="en" hreflang="en" data-idioma="en" aria-label="English">EN</a><a href="es/" lang="es" hreflang="es" data-idioma="es" aria-label="Español">ES</a></span><!--/idiomas--><span>Já é assinante?</span><a class="btn btn-ghost btn-xs" href="https://www.importmoney.com/import-finances" aria-label="Entrar na plataforma Import Finances">Entrar</a></div>
 </aside>
 <header class="top">
   <div class="wrap">
@@ -717,6 +755,7 @@ fbq('track', 'PageView');
         <a href="#duvidas">Dúvidas</a>
       </nav>
       <div class="top-acoes">
+<!--idiomas--><span class="idm" role="group" aria-label="Idioma"><a href="?lang=pt" lang="pt" hreflang="pt" data-idioma="pt" aria-current="true" aria-label="Português">PT</a><a href="en/" lang="en" hreflang="en" data-idioma="en" aria-label="English">EN</a><a href="es/" lang="es" hreflang="es" data-idioma="es" aria-label="Español">ES</a></span><!--/idiomas-->
         <a class="btn btn-ghost btn-sm top-entrar" href="https://www.importmoney.com/import-finances" aria-label="Entrar na plataforma Import Finances">Entrar</a>
         <a class="btn btn-primary btn-sm" href="#planos" data-planos data-so-rola>Ver planos</a>
         <a class="btn btn-primary btn-sm" data-so-sem-rola href="https://www.wixapis.com/ecom/v1/checkout-templates/c80ce85c-e315-4cd8-a98b-fd6424cfa94e/create-and-redirect-to-checkout?siteId=2bd5f8fe-88bc-4a4d-b1cc-b03c5f2d9f4a" data-cta="assinar-anual">Assinar<span class="sr-only"> o Plano Anual</span></a>
@@ -1358,6 +1397,7 @@ fbq('track', 'PageView');
     <nav class="foot-links" aria-label="Links do rodapé"><a href="https://www.importmoney.com/politica-dos-planos-finances" target="_blank" rel="noopener">Política dos planos<span class="sr-only"> (abre em nova aba)</span></a><a href="https://www.importmoney.com/politica-de-privacidade-finances" target="_blank" rel="noopener">Política de Privacidade<span class="sr-only"> (abre em nova aba)</span></a><a href="https://www.importmoney.com/import-finances">Entrar na plataforma</a><a class="foot-ig" href="https://www.instagram.com/import_money/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>Instagram<span class="sr-only"> da Import Money (abre em nova aba)</span></a></nav>
     <p>© 2026 Import Money. Todos os direitos reservados.</p>
   </div>
+<!--idiomas--><div class="wrap"><span class="idm" role="group" aria-label="Idioma"><a href="?lang=pt" lang="pt" hreflang="pt" data-idioma="pt" aria-current="true">Português</a><a href="en/" lang="en" hreflang="en" data-idioma="en">English</a><a href="es/" lang="es" hreflang="es" data-idioma="es">Español</a></span></div><!--/idiomas-->
 </footer>
 
 <script>
@@ -2058,5 +2098,12 @@ fbq('track', 'PageView');
 })();
 </script>
 <!-- /visual-escuro:js -->
+<!--idiomas--><script>
+/* guarda o idioma escolhido no seletor, para a próxima visita */
+document.addEventListener('click', function (e) {
+  var a = e.target && e.target.closest ? e.target.closest('.idm a[data-idioma]') : null;
+  if (a) { try { localStorage.setItem('imfin:vendas-idioma', a.getAttribute('data-idioma')); } catch (x) {} }
+});
+</script><!--/idiomas-->
 </body>
 </html>

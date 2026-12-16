@@ -2105,5 +2105,15 @@ document.addEventListener('click', function (e) {
   if (a) { try { localStorage.setItem('imfin:vendas-idioma', a.getAttribute('data-idioma')); } catch (x) {} }
 });
 </script><!--/idiomas-->
+<!--idiomas--><script>
+/* guarda o idioma desta página num cookie do importmoney.com (2 horas): o checkout do site lê e abre no idioma e na moeda certos */
+(function () {
+  function gravar(i) { try { document.cookie = 'imfin_idioma=' + i + '; Domain=.importmoney.com; Path=/; Max-Age=7200; SameSite=Lax; Secure'; } catch (e) {} }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('.idm a[data-idioma]') : null;
+    if (a) gravar(a.getAttribute('data-idioma'));
+  });
+})();
+</script><!--/idiomas-->
 </body>
 </html>

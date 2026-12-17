@@ -681,6 +681,46 @@ body.rv [data-rv].rv-on{opacity:1;transform:none;filter:none}
 @media(min-width:901px){.dir-visual .browser{transform:perspective(1600px) rotateY(8deg) rotateX(3deg);transition:transform .8s cubic-bezier(.2,.7,.2,1)}.dir-visual:hover .browser{transform:none}}
 @media(max-width:900px){.dir-topo{grid-template-columns:minmax(0,1fr);gap:34px}.dir-topo .dir-visual{order:0}}
 @media(max-width:560px){.dir-planos{grid-template-columns:minmax(0,1fr);gap:8px}.dir-planos li{padding:9px 12px}.dir-planos b{display:inline;margin:0 6px 0 0;font-size:14.5px}}
+/* assistente financeiro (a Sofia) e a janela do Nubank para IAs (vendas/aplicar-sofia.mjs) */
+.sof{background:var(--bg2)}
+.sof-topo{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:52px;align-items:center}
+.sof h2{font-size:clamp(26px,3.4vw,38px)}
+.sof-topo .txt>p{margin-top:14px;color:var(--text2);font-size:17.5px}
+.tag-novo{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--green);color:#04100b;font-size:11px;font-weight:800;letter-spacing:.04em;vertical-align:1px}
+.sof-lista{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:11px}
+.sof-lista li{display:flex;gap:11px;align-items:flex-start}
+.sof-lista svg.i{flex:none;color:var(--green);margin-top:3px}
+.sof-planos{margin:22px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sof-planos li{border:1px solid var(--border);border-radius:14px;padding:12px;background:var(--vidro,var(--surface,#fff));font-size:14px;line-height:1.35;color:var(--text2)}
+.sof-planos b{display:block;margin-bottom:3px;font-size:15.5px;line-height:1.2;color:var(--green-ink)}
+.sof-topo .cta-row{margin-top:24px}
+.sof-topo .txt>p.sof-nota{margin-top:12px;font-size:14px;color:var(--text3)}
+.sof-visual .browser img,.sof-visual .phone img{display:block;width:100%;height:auto}
+@media(min-width:901px){.sof-visual .browser{transform:perspective(1600px) rotateY(-8deg) rotateX(3deg);transition:transform .8s cubic-bezier(.2,.7,.2,1)}.sof-visual:hover .browser{transform:none}}
+/* janela do Nubank: roxo do Pantone 2593 C (#820AD1) */
+.sof-nu{margin-top:64px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center;padding:46px;border-radius:28px;color:#fff;background:radial-gradient(110% 130% at 100% 0%,#a23ae6 0%,rgba(162,58,230,0) 52%),linear-gradient(135deg,#820AD1 0%,#6c08b1 52%,#4b0580 100%);box-shadow:0 30px 80px rgba(130,10,209,.38),inset 0 1px 0 rgba(255,255,255,.2)}
+.sof-nu h3{margin:14px 0 0;font-size:clamp(24px,3vw,32px);line-height:1.15;color:#fff}
+.sof-nu p{margin:14px 0 0;color:rgba(255,255,255,.92);font-size:16.5px;line-height:1.55}
+.sof-nu b{color:#fff}
+.sof-nu-pill{display:inline-block;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);font-weight:800;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.sof-nu-passos{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:nu}
+.sof-nu-passos li{position:relative;padding-left:46px;color:rgba(255,255,255,.95);font-size:15.5px;line-height:1.5;counter-increment:nu}
+.sof-nu-passos li::before{content:counter(nu);position:absolute;left:0;top:-1px;width:32px;height:32px;border-radius:50%;background:#fff;color:#6c08b1;font-weight:800;font-size:15px;display:grid;place-items:center}
+.sof-nu-links{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:26px}
+.btn-nu{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:12px 24px;border-radius:999px;background:#fff;color:#5c0799;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 12px 28px rgba(40,0,70,.35);transition:transform .2s,background .2s}
+.btn-nu:hover{background:#f4e8fd;transform:translateY(-1px)}
+.btn-nu:focus-visible,.sof-nu-guia:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sof-nu-guia{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.sof-nu .sof-nu-nota{margin-top:20px;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.85)}
+.sof-nu-fluxo{display:flex;flex-direction:column;align-items:center;gap:0}
+.sof-nu-fluxo .no{display:block;width:100%;max-width:260px;padding:16px 18px;border-radius:18px;text-align:center;font-weight:800;font-size:19px;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.sof-nu-fluxo .no small{display:block;margin-top:3px;font-weight:600;font-size:13px;color:rgba(255,255,255,.88)}
+.sof-nu-fluxo .no-nu{background:#fff;color:#6c08b1;border-color:#fff}
+.sof-nu-fluxo .no-ia{background:rgba(30,0,52,.38)}
+.sof-nu-fluxo .lig{display:block;width:3px;height:30px;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.35));border-radius:2px}
+@media(max-width:900px){.sof-topo{grid-template-columns:minmax(0,1fr);gap:34px}.sof-visual{order:2}.sof-nu{grid-template-columns:minmax(0,1fr);gap:30px;padding:32px 24px;margin-top:48px}}
+@media(max-width:560px){.sof-planos{grid-template-columns:minmax(0,1fr);gap:8px}.sof-planos li{padding:9px 12px}.sof-planos b{display:inline;margin:0 6px 0 0;font-size:14.5px}.sof-nu{border-radius:22px;padding:28px 20px}.sof-nu-links{flex-direction:column;align-items:stretch;gap:16px}.btn-nu{justify-content:center}.sof-nu-guia{text-align:center}}
+@media(prefers-reduced-motion:reduce){.btn-nu,.sof-visual .browser{transition:none}}
 </style>
 
 <!-- medicao (vendas/aplicar-pagina-rapida.mjs): Google Analytics + Google Ads + Pixel da Meta; os arquivos chegam sem travar a página -->
@@ -1005,6 +1045,69 @@ fbq('track', 'PageView');
   </div>
 </section>
 <!-- /declare-ir -->
+
+<!-- sofia -->
+<!-- ════════ ASSISTENTE FINANCEIRO (A SOFIA) ════════ -->
+<section class="sof" id="sofia" aria-labelledby="t-sofia">
+  <div class="wrap sof-topo">
+    <div class="txt">
+      <span class="kicker">Assistente Financeiro <span class="tag-novo">Novo</span></span>
+      <h2 id="t-sofia">Converse com a Sofia e deixe que ela cuide do Import Finances</h2>
+      <p>A Sofia é a sua Assistente Financeira, com inteligência artificial. Tudo o que você faz no Import Finances dá para pedir a ela, do seu jeito, escrevendo ou falando.</p>
+      <ul class="sof-lista">
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Escreva “Gastei 52,90 no mercado” e ela lança na conta e na categoria certas; se errou, é só pedir para desfazer</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Pergunte o saldo, os gastos do mês ou as contas a pagar e receba a resposta na hora</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Anexe um extrato ou uma fatura (PDF, CSV ou OFX): o arquivo é lido no seu aparelho e a Sofia mostra o que vai importar antes de salvar</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Cuida do Meu objetivo, da Análise Financeira e do passo a passo do Declare seu IR, tudo pela conversa</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Fale em vez de digitar: toque no microfone, converse por voz ou peça para ela ler as respostas em voz alta</span></li>
+      </ul>
+      <ul class="sof-planos" aria-label="Quanto a Sofia consome em cada plano">
+        <li><b>Plano Gratuito</b>US$&nbsp;0,50 para experimentar, uma vez só</li>
+        <li><b>Mensal e Anual</b>US$&nbsp;3,00 de conversa por mês</li>
+        <li><b>Precisou de mais?</b>Pacotes de R$&nbsp;20, R$&nbsp;50 ou R$&nbsp;60, que não vencem</li>
+      </ul>
+      <div class="cta-row"><a class="btn btn-primary" href="https://www.importmoney.com/import-finances?aba=sofia&amp;entrar=signup" data-cta="sofia">Conhecer a Sofia grátis<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      <p class="sof-nota">A Sofia é uma inteligência artificial e pode errar: confira o que ela lançou (dá para desfazer). Ela explica e organiza as suas finanças, mas não é recomendação de investimento nem aconselhamento fiscal. O microfone funciona nos navegadores com reconhecimento de voz (Chrome, Edge e Safari).</p>
+    </div>
+    <div class="visual sof-visual">
+      <div class="browser">
+        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="sofia.webp" width="1280" height="900" alt="Aba Assistente Financeiro no Import Finances: a pessoa escreve “Gastei 52,90 no mercado hoje” e a Sofia lança a despesa na categoria Mercado e avisa que dá para desfazer (exemplo)" loading="lazy" decoding="async">
+      </div>
+      <div class="phone">
+        <img src="sofia-celular.webp" width="488" height="1000" alt="A conversa com a Sofia no celular: o gasto lançado e a barra de consumo do mês (exemplo)" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="sof-nu" id="nubank-ia">
+      <div class="sof-nu-txt">
+        <span class="sof-nu-pill">Nubank para IAs</span>
+        <h3>E o seu Nubank? Conecte pela sua IA</h3>
+        <p>O Import Finances não se conecta sozinho à sua conta do Nubank. O caminho é a sua própria IA: o <b>Nubank para IAs</b> é a conexão oficial e gratuita do Nubank para ChatGPT, Claude e outras IAs. Ligue a mesma IA ao Nubank e ao Import Finances, e ela leva o que viu no Nubank para as suas finanças.</p>
+        <ol class="sof-nu-passos">
+          <li>No app do Nubank, ative o <b>Nubank para IAs</b> e conecte a sua IA (Claude, ChatGPT…). Você escolhe o que ela pode fazer e aprova no app do Nubank.</li>
+          <li>No Import Finances, em <b>Assistente Financeiro → Usar a minha IA</b>, crie a sua chave e conecte a mesma IA. A chave vale só para as suas finanças e você a revoga quando quiser.</li>
+          <li>Peça pela sua IA: “veja os gastos do meu Nubank desta semana e lance no Import Finances”. Quem paga a conversa é a sua IA: não gasta o consumo da Sofia.</li>
+        </ol>
+        <div class="sof-nu-links">
+          <a class="btn-nu" href="https://comunidade.nubank.com.br/roda-de-conversa/post/nubank-para-ias-agora-da-para-conectar-agentes-de-ia-a-conta-e-preparar-GsR4bz74ZPARG0j" target="_blank" rel="noopener">Conhecer o Nubank para IAs<span class="sr-only"> (abre em nova aba)</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="sof-nu-guia" href="https://nu-mcp.nubank.com.br/agents.md" target="_blank" rel="noopener">Guia de conexão do Nubank<span class="sr-only"> (abre em nova aba)</span></a>
+        </div>
+        <p class="sof-nu-nota">Usar a sua IA é grátis em todos os planos. O Nubank está liberando o Nubank para IAs aos poucos, e as regras e a disponibilidade são dele. Nubank é marca do Nubank; o Import Finances não tem parceria com o Nubank.</p>
+      </div>
+      <div class="sof-nu-fluxo" aria-hidden="true">
+        <span class="no no-nu">Nubank</span>
+        <span class="lig"></span>
+        <span class="no no-ia">Sua IA<small>Claude, ChatGPT…</small></span>
+        <span class="lig"></span>
+        <span class="no no-if">Import Finances<small>com a Sofia</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /sofia -->
 
 <!-- ════════ DESTAQUES ════════ -->
 <section class="alt" id="recursos" aria-labelledby="t-recursos">
@@ -1711,6 +1814,7 @@ fbq('track', 'PageView');
     objetivo: { ga: 'generate_lead', meta: 'Lead', nome: 'Meu objetivo' },
     analise: { ga: 'generate_lead', meta: 'Lead', nome: 'Análise Financeira' },
     declareir: { ga: 'generate_lead', meta: 'Lead', nome: 'Declare você mesmo (Imposto de Renda)' },
+    sofia: { ga: 'generate_lead', meta: 'Lead', nome: 'Assistente Financeiro (Sofia)' },
     'assinar-mensal': { ga: 'begin_checkout', meta: 'InitiateCheckout', nome: 'Plano Mensal' },
     'assinar-anual': { ga: 'begin_checkout', meta: 'InitiateCheckout', nome: 'Plano Anual' }
   };
@@ -1741,7 +1845,7 @@ fbq('track', 'PageView');
   var h = document.body;
   if (!h || !window.IntersectionObserver || !document.querySelectorAll || !h.classList) return;
   try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) { return; }
-  var SEL = ['main>section:not(.hero):not(.trust) .sec-head', '.objv-topo>*', '.objv-nota', '.anl-topo>*', '.dir-topo>*', '.d50>.wrap>*', '.spot .txt', '.spot .media',
+  var SEL = ['main>section:not(.hero):not(.trust) .sec-head', '.objv-topo>*', '.objv-nota', '.anl-topo>*', '.dir-topo>*', '.sof-topo>*', '.sof-nu', '.d50>.wrap>*', '.spot .txt', '.spot .media',
     '.grid3>*', '.grid4>*', '.steps>*', '.plan-gratis', '.plans>*', '.incl', '.faq>details', '.video-box', '.video-passos', '#video .cta-row', '.final .wrap>*'];
   var alvos = [];
   try { alvos = [].slice.call(document.querySelectorAll(SEL.join(','))); } catch (e) { return; }
